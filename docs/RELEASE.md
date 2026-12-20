@@ -11,8 +11,9 @@ O fluxo tem três pontos que precisam ficar **na mesma versão**:
 Se um deles sair do lugar, o `fdroiddata` recusa (`Repo git commit not found` ou
 "versão não encontrada") e o repo próprio publica uma versão trocada. Para
 evitar isso, o workflow **Publicar repo F-Droid** compara o `build.gradle` (app)
-e o `version.properties` (Galinha) com o metadata em `fdroid/` e **falha** com
-uma mensagem clara quando não batem — antes de compilar qualquer coisa.
+— e o `version.properties` (Galinha), quando o jogo ainda está neste repositório —
+com o metadata em `fdroid/` e **falha** com uma mensagem clara quando não batem,
+antes de compilar qualquer coisa.
 
 ---
 
@@ -21,7 +22,11 @@ uma mensagem clara quando não batem — antes de compilar qualquer coisa.
 - [ ] `app/build.gradle`: `versionCode` +1 e `versionName` novo
 - [ ] Changelog nos **4 idiomas**: `fastlane/metadata/android/{pt-BR,en-US,es-ES,fr-FR}/changelogs/<versionCode>.txt`
 - [ ] `fdroid/com.seguraturbo.app.yml`: nova entrada em `Builds` + `CurrentVersion`/`CurrentVersionCode`
-- [ ] Galinha Assada (se mudou): `galinha-assada/` atualizado **e** `galinha-assada/android/version.properties` com `versionCode` novo (sempre maior que o anterior) + `versionName`. Sem isso, o CI republica a mesma versão — de propósito.
+- [ ] Galinha Assada (se mudou): o projeto é separado
+      ([`cleberleonheart-maker/galinha-assada`](https://github.com/cleberleonheart-maker/galinha-assada))
+      — a versão nova (`version.properties` + metadata `fdroid/` **de lá**) é
+      publicada **de lá**; o workflow daqui clona o repo e compila. Sem versão
+      nova, o CI republica a mesma — de propósito.
 - [ ] `./gradlew test lintDebug assembleDebug` ou só esperar o CI
 
 ## 2. Tag e release
@@ -43,7 +48,8 @@ sozinho quando o *Release* termina com sucesso (`workflow_run`):
 
 1. baixa o APK oficial da release
 2. monta o repo em `$RUNNER_TEMP` (metadados de `fdroid/`)
-3. compila o Galinha Assada com a versão de `galinha-assada/android/version.properties` e inclui no mesmo repo
+3. compila o Galinha Assada (quando a pasta `galinha-assada/` está neste
+   repositório) e inclui no mesmo repo
 4. baixa os APKs dos apps parceiros (Pulsa e Bússola) das releases deles,
    conferindo pacote, versão e assinatura contra o metadata
    (`scripts/baixar-parceiros.sh`)
@@ -94,7 +100,7 @@ locais. Ele **prefere** `~/.venvs/fdroid/bin/fdroid` (ou `FDROID_BIN=...`) e
 aplica a mesma retenção de 5 versões do CI.
 
 **Atenção:** o `fdroidserver` do sistema (2.2.1 + androguard 3.4) falha ao ler
-os APKs do Galinha:
+os APKs do Galinha (quando o jogo ainda é publicado por aqui):
 
 ```
 androguard...ResParserError: res1 must be zero!

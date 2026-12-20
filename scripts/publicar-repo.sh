@@ -126,9 +126,16 @@ trap 'rm -rf "$PARCEIROS_TMP"' EXIT
 # metadata de verdade = fdroid/<pacote>.yml; os arquivos de configuração
 # (categories.yml, repo-config.example.yml) não entram em metadata/, senão o
 # fdroidserver tenta lê-los como se fossem apps.
+# O metadata do Galinha Assada só entra se o APK dele estiver no repo/ — ele
+# foi separado para um projeto próprio e não é compilado aqui.
 for MET in "$PROJ_DIR"/fdroid/*.yml; do
     case "$(basename "$MET")" in
         categories.yml | repo-config.example.yml) continue ;;
+        br.com.galinhaassada.yml)
+            if ! ls "$REPO_DIR/repo/"br.com.galinhaassada_*.apk >/dev/null 2>&1; then
+                continue
+            fi
+            ;;
     esac
     cp "$MET" "$REPO_DIR/metadata/"
 done

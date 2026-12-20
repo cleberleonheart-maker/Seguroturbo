@@ -2,9 +2,9 @@ Categories:
   - Casual Game
 License: GPL-3.0-only
 AuthorName: cleberleonheart-maker
-SourceCode: https://github.com/cleberleonheart-maker/Seguroturbo/tree/HEAD/galinha-assada
-IssueTracker: https://github.com/cleberleonheart-maker/Seguroturbo/issues
-Changelog: https://github.com/cleberleonheart-maker/Seguroturbo/commits/HEAD/galinha-assada
+SourceCode: https://github.com/cleberleonheart-maker/galinha-assada
+IssueTracker: https://github.com/cleberleonheart-maker/galinha-assada/issues
+Changelog: https://github.com/cleberleonheart-maker/galinha-assada/commits/main
 
 Name: "Galinha Assada: Açaí & Peixe"
 Summary: "Labirinto estilo arcade: coma açaí, escape dos gatos e derrote o chefe"
@@ -35,12 +35,12 @@ Description: |-
   Código aberto (GPL-3.0), sem rastreamento, sem anúncios e sem coleta de dados.
 
 RepoType: git
-Repo: https://github.com/cleberleonheart-maker/Seguroturbo.git
+Repo: https://github.com/cleberleonheart-maker/galinha-assada.git
 
 UpdateCheckMode: None
 AutoUpdateMode: None
 
-CurrentVersion: 1.26.10.26
-CurrentVersionCode: 29883107
+CurrentVersion: 1.26.12.20
+CurrentVersionCode: 29883108
 
 AllowedAPKSigningKeys: cc1072fe5d740d8fd91cb94fd964e6eb621f8433788eb3305cadcec9e6af8464

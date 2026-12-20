@@ -44,6 +44,22 @@ jobs:
       - name: Checkout do app
         uses: actions/checkout@v7
 
+      - name: Clonar o Galinha Assada
+        id: galinha_clone
+        # O jogo saiu deste repo e agora vive em cleberleonheart-maker/galinha-assada.
+        # Clonamos o main para ler a versão, compilar o APK e publicar o conteúdo;
+        # se o clone falhar, as etapas do jogo são puladas e o resto publica normal.
+        run: |
+          set -euo pipefail
+          DEST="$RUNNER_TEMP/galinha"
+          if git clone --depth 1 --branch main https://github.com/cleberleonheart-maker/galinha-assada "$DEST"; then
+            echo "dir=$DEST" >> "$GITHUB_OUTPUT"
+            echo "Galinha Assada em $DEST ($(git -C "$DEST" rev-parse --short HEAD))"
+          else
+            echo "::warning::nao consegui clonar o galinha-assada; o jogo fica de fora desta publicacao"
+            echo "dir=" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Configurar Python
         uses: actions/setup-python@v7
         with:
@@ -110,16 +126,20 @@ jobs:
 
       - name: Ler a versão do Galinha Assada
         id: galinha
-        # A versão fica em version.properties (versionado) em vez de ser
-        # derivada do relógio: publicar duas vezes o mesmo código gera o mesmo
-        # APK, e o metadata em fdroid/ para de divergir do repo publicado.
-        # Esta etapa também é a trava anti-divergência: se o metadata não
-        # estiver na mesma versão, a publicação para aqui.
+        # Versão e metadata vêm do clone do repo do jogo (cleberleonheart-maker/
+        # galinha-assada): version.properties é a fonte da versão e o metadata
+        # fdroid/br.com.galinhaassada.yml do próprio repo é a trava
+        # anti-divergência — se não estiverem na mesma versão, a publicação
+        # para aqui. Se o clone falhou, a etapa é pulada e o jogo fica de fora
+        # (SeguroTurbo e parceiros publicam normalmente).
+        if: ${{ steps.galinha_clone.outputs.dir != '' }}
+        env:
+          GALINHA_DIR: ${{ steps.galinha_clone.outputs.dir }}
         run: |
           set -euo pipefail
-          ARQ="galinha-assada/android/version.properties"
-          MET="fdroid/br.com.galinhaassada.yml"
-          [ -f "$ARQ" ] || { echo "$ARQ não encontrado" >&2; exit 1; }
+          ARQ="$GALINHA_DIR/android/version.properties"
+          MET="$GALINHA_DIR/fdroid/br.com.galinhaassada.yml"
+          [ -f "$ARQ" ] || { echo "$ARQ não encontrado no clone" >&2; exit 1; }
           VC="$(sed -n 's/^versionCode=//p' "$ARQ" | tr -d '[:space:]')"
           VN="$(sed -n 's/^versionName=//p' "$ARQ" | tr -d '[:space:]')"
           [ -n "$VC" ] && [ -n "$VN" ] || { echo "versionCode/versionName ausentes em $ARQ" >&2; exit 1; }
@@ -139,7 +159,9 @@ jobs:
           echo "Galinha Assada: $VN ($VC) — metadata em sincronia"
 
       - name: Montar o APK do Galinha Assada
+        if: ${{ steps.galinha_clone.outputs.dir != '' }}
         env:
+          GALINHA_DIR: ${{ steps.galinha_clone.outputs.dir }}
           FDROID_GALINHA_KEYSTORE_BASE64: ${{ secrets.FDROID_GALINHA_KEYSTORE_BASE64 }}
           FDROID_GALINHA_KEYSTORE_PASS: ${{ secrets.FDROID_GALINHA_KEYSTORE_PASS }}
         run: |
@@ -148,8 +170,8 @@ jobs:
             echo "::warning::secret FDROID_GALINHA_KEYSTORE_BASE64 ausente; Galinha Assada nao sera publicado"
             exit 0
           fi
-          echo "$FDROID_GALINHA_KEYSTORE_BASE64" | base64 -d > galinha-assada/android/galinha.keystore
-          KS_PASS="$FDROID_GALINHA_KEYSTORE_PASS" ./galinha-assada/android/build.sh
+          echo "$FDROID_GALINHA_KEYSTORE_BASE64" | base64 -d > "$GALINHA_DIR/android/galinha.keystore"
+          ( cd "$GALINHA_DIR/android" && KS_PASS="$FDROID_GALINHA_KEYSTORE_PASS" ./build.sh )
 
       - name: Baixar apps parceiros (Pulsa e Bússola)
         # Os APKs vêm das releases dos próprios apps (campo Binaries no
@@ -159,6 +181,7 @@ jobs:
 
       - name: Montar o repositório F-Droid
         env:
+          GALINHA_DIR: ${{ steps.galinha_clone.outputs.dir }}
           FDROID_REPO_KEYSTORE_BASE64: ${{ secrets.FDROID_REPO_KEYSTORE_BASE64 }}
           FDROID_REPO_KEYSTORE_PASS: ${{ secrets.FDROID_REPO_KEYSTORE_PASS }}
         run: |
@@ -182,11 +205,12 @@ jobs:
           cp "$RUNNER_TEMP"/parceiros/*.apk "$REPO_DIR/repo/"
           echo "Apps parceiros: $(ls "$RUNNER_TEMP"/parceiros/*.apk | xargs -n1 basename | tr '\n' ' ')"
 
-          # Galinha Assada (mesmo repositorio, app separado). A versão vem de
-          # version.properties; aqui só confirmamos que o APK saiu com ela.
-          if [ -f galinha-assada/apk/galinha-assada.apk ]; then
+          # Galinha Assada (repo próprio, clonado no começo). A versão vem de
+          # version.properties; aqui só confirmamos que o APK saiu com ela e
+          # usamos o metadata do próprio repo do jogo (fonte única).
+          if [ -n "${GALINHA_DIR:-}" ] && [ -f "$GALINHA_DIR/apk/galinha-assada.apk" ]; then
             BT="$(ls -d "${ANDROID_HOME:-$HOME/android-sdk}"/build-tools/*/ | sort -V | tail -1)"
-            BADGING="$("$BT/aapt2" dump badging galinha-assada/apk/galinha-assada.apk)"
+            BADGING="$("$BT/aapt2" dump badging "$GALINHA_DIR/apk/galinha-assada.apk")"
             GVC="$(sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" <<<"$BADGING" | head -n1)"
             GVN="$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" <<<"$BADGING" | head -n1)"
             [ -n "$GVC" ] || { echo "versionCode do Galinha Assada nao encontrado" >&2; exit 1; }
@@ -194,8 +218,8 @@ jobs:
               echo "erro: o APK saiu como $GVN ($GVC), esperado ${{ steps.galinha.outputs.vn }} (${{ steps.galinha.outputs.vc }})" >&2
               exit 1
             fi
-            cp fdroid/br.com.galinhaassada.yml "$REPO_DIR/metadata/br.com.galinhaassada.yml"
-            cp galinha-assada/apk/galinha-assada.apk "$REPO_DIR/repo/br.com.galinhaassada_${GVC}.apk"
+            cp "$GALINHA_DIR/fdroid/br.com.galinhaassada.yml" "$REPO_DIR/metadata/br.com.galinhaassada.yml"
+            cp "$GALINHA_DIR/apk/galinha-assada.apk" "$REPO_DIR/repo/br.com.galinhaassada_${GVC}.apk"
             echo "Galinha Assada $GVN ($GVC)"
           fi
 
@@ -217,6 +241,7 @@ jobs:
 
       - name: Publicar no GitHub Pages
         env:
+          GALINHA_DIR: ${{ steps.galinha_clone.outputs.dir }}
           PAGES_TOKEN: ${{ secrets.FDROID_PAGES_TOKEN }}
         run: |
           set -euo pipefail
@@ -228,7 +253,7 @@ jobs:
           # '--filter=protect *.apk' mantem as versoes antigas no ar (os links
           # ja enviados continuam baixando) sem impedir a copia da versao nova
           rsync -a --delete --filter='protect *.apk' \
-                --exclude='/fdroid' --exclude='/repo' \
+                --exclude='/fdroid' --exclude='/repo' --exclude='/galinha' \
                 --exclude='/.nojekyll' --exclude='/README.md' --exclude='/.git' \
                 "$REPO_DIR/repo/" pages/
           rsync -a --delete --filter='protect *.apk' "$REPO_DIR/repo/" pages/fdroid/repo/
@@ -245,10 +270,13 @@ jobs:
           # caminho (o Pages acumulava uma cópia de toda versão já publicada).
           # nunca remove APK referenciado no índice daquele caminho.
           python3 fdroid/limpar-pages.py pages 5
-          # o jogo em si (index.html): o app Android usa esse arquivo para
-          # atualizar o jogo direto, sem baixar nem instalar APK
-          mkdir -p pages/galinha
-          cp galinha-assada/index.html pages/galinha/index.html
+          # o jogo em si (index.html, do clone do repo do jogo): o app Android
+          # usa esse arquivo para atualizar o jogo direto, sem baixar nem
+          # instalar APK
+          if [ -n "${GALINHA_DIR:-}" ] && [ -f "$GALINHA_DIR/index.html" ]; then
+            mkdir -p pages/galinha
+            cp "$GALINHA_DIR/index.html" pages/galinha/index.html
+          fi
           cd pages
           git add -A
           if git diff --cached --quiet; then

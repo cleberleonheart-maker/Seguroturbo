@@ -150,16 +150,25 @@ Ele precisa destes secrets no repositório do app:
 | `FDROID_GALINHA_KEYSTORE_PASS` | senha do keystore do Galinha Assada |
 
 O repositório F-Droid publica **quatro apps**: o SeguroTurbo, o
-[Galinha Assada](../galinha-assada/) (jogo de labirinto), a **Pulsa** (player de
-música) e a **Bússola** (ferramentas de navegação e sensores). O workflow
-compila o APK do Galinha Assada com
-[`../galinha-assada/android/build.sh`](../galinha-assada/android/build.sh) e
-inclui os quatro no mesmo índice assinado.
+**Galinha Assada** (jogo de labirinto), a **Pulsa** (player de música) e a
+**Bússola** (ferramentas de navegação e sensores). O workflow compila o APK do
+Galinha Assada com o `build.sh` do projeto dele e inclui os quatro no mesmo
+índice assinado.
 
-A versão do jogo é fixa em
-[`../galinha-assada/android/version.properties`](../galinha-assada/android/version.properties):
+> **Separação:** o Galinha Assada saiu deste repositório e agora vive em
+> [`cleberleonheart-maker/galinha-assada`](https://github.com/cleberleonheart-maker/galinha-assada)
+> (histórico preservado). O workflow **Publicar repo F-Droid** clona o `main`
+> desse repo, compila o APK lá (com o `build.sh` e a chave oficial, nos secrets
+> deste repo) e usa o metadata `fdroid/br.com.galinhaassada.yml` do próprio
+> projeto do jogo. A cópia local `fdroid/br.com.galinhaassada.yml` continua
+> aqui só para o script local (`scripts/publicar-repo.sh`) — mantenha as duas
+> cópias em sincronia. Se o clone falhar, o jogo fica de fora da publicação e
+> os demais apps seguem normais.
+
+A versão do jogo é fixa no `version.properties` do projeto do Galinha:
 publicar de novo o mesmo código **não** cria versão nova, e o workflow falha se
-esse arquivo divergir do metadata em `fdroid/br.com.galinhaassada.yml`. As
+esse arquivo divergir do metadata `fdroid/br.com.galinhaassada.yml` (a do clone,
+no repo do jogo). As
 pastas do Pages guardam só as **5 versões mais novas** de cada app em cada
 caminho (as antigas são limpas por `fdroid/limpar-pages.py`).
 
