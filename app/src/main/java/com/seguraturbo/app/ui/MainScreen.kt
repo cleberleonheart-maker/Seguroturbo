@@ -46,6 +46,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import android.widget.Toast
 import com.seguraturbo.app.R
+import com.seguraturbo.app.ui.bateria.BateriaScreen
 import com.seguraturbo.app.ui.benchmark.BenchmarkScreen
 import com.seguraturbo.app.ui.components.AtualizacaoDialog
 import com.seguraturbo.app.ui.components.ConfiguracoesDialog
@@ -66,7 +67,8 @@ import kotlinx.coroutines.withContext
 enum class TelaNavegacao(val rotuloRes: Int, val iconeRes: Int) {
     SEGURANCA(R.string.nav_seguranca, R.drawable.ic_security),
     GAME_TURBO(R.string.nav_game_turbo, R.drawable.ic_game_turbo),
-    BENCHMARK(R.string.nav_benchmark, R.drawable.ic_benchmark)
+    BENCHMARK(R.string.nav_benchmark, R.drawable.ic_benchmark),
+    BATERIA(R.string.nav_bateria, R.drawable.ic_battery)
 }
 
 @Composable
@@ -240,6 +242,7 @@ fun MainScreen(abaInicial: Int = 0) {
                 TelaNavegacao.SEGURANCA -> SegurancaScreen()
                 TelaNavegacao.GAME_TURBO -> GameTurboScreen()
                 TelaNavegacao.BENCHMARK -> BenchmarkScreen()
+                TelaNavegacao.BATERIA -> BateriaScreen()
             }
         }
     }

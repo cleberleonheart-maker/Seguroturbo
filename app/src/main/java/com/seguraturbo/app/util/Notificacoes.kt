@@ -17,8 +17,10 @@ object Notificacoes {
     const val CANAL = "seguraturbo_lembrete"
     const val CANAL_ATUALIZACAO = "seguraturbo_atualizacao"
     const val CANAL_JOGO = "seguraturbo_jogo"
+    const val CANAL_SIM = "seguraturbo_sim"
     private const val ID_LEMBRETE = 1001
     private const val ID_ATUALIZACAO = 1002
+    private const val ID_TROCA_SIM = 1003
 
     fun criarCanal(ctx: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -115,6 +117,51 @@ object Notificacoes {
             NotificationManagerCompat.from(ctx).notify(ID_ATUALIZACAO, notificacao)
         } catch (e: SecurityException) {
             // Permissão revogada entre a checagem e o envio.
+        }
+    }
+
+    private fun criarCanalSim(ctx: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val mgr = ctx.getSystemService(NotificationManager::class.java) ?: return
+            if (mgr.getNotificationChannel(CANAL_SIM) == null) {
+                val canal = NotificationChannel(
+                    CANAL_SIM,
+                    ctx.getString(R.string.notif_canal_sim),
+                    NotificationManager.IMPORTANCE_HIGH
+                ).apply {
+                    description = ctx.getString(R.string.notif_canal_sim_desc)
+                }
+                mgr.createNotificationChannel(canal)
+            }
+        }
+    }
+
+    /** Avisa que o chip do aparelho foi trocado (proteção anti-roubo). */
+    fun mostrarTrocaSim(ctx: Context) {
+        criarCanalSim(ctx)
+        if (!NotificationManagerCompat.from(ctx).areNotificationsEnabled()) return
+
+        val abrir = Intent(ctx, MainActivity::class.java)
+        val pending = PendingIntent.getActivity(
+            ctx,
+            3,
+            abrir,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val notificacao = NotificationCompat.Builder(ctx, CANAL_SIM)
+            .setSmallIcon(R.drawable.ic_security)
+            .setContentTitle(ctx.getString(R.string.notif_troca_sim_titulo))
+            .setContentText(ctx.getString(R.string.notif_troca_sim_texto))
+            .setContentIntent(pending)
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .build()
+
+        try {
+            NotificationManagerCompat.from(ctx).notify(ID_TROCA_SIM, notificacao)
+        } catch (e: SecurityException) {
+            // Permissão de notificação revogada entre a checagem e o envio.
         }
     }
 

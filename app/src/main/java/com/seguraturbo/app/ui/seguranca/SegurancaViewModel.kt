@@ -1,9 +1,12 @@
 package com.seguraturbo.app.ui.seguranca
 
+import android.Manifest
 import android.app.Application
+import android.content.pm.PackageManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.seguraturbo.app.model.HistoricoEntrada
@@ -12,10 +15,13 @@ import com.seguraturbo.app.util.AppComPermissoes
 import com.seguraturbo.app.util.AuditoriaPermissoes
 import com.seguraturbo.app.util.Formato
 import com.seguraturbo.app.util.HistoricoStore
+import com.seguraturbo.app.util.Notificacoes
 import com.seguraturbo.app.util.Preferencias
+import com.seguraturbo.app.util.ResultadoTrocaSim
 import com.seguraturbo.app.util.RiscoApp
 import com.seguraturbo.app.util.SecurityScanner
 import com.seguraturbo.app.util.StorageCleaner
+import com.seguraturbo.app.util.TrocaSimDetector
 import com.seguraturbo.app.widget.SeguroTurboWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -41,6 +47,13 @@ class SegurancaViewModel(app: Application) : AndroidViewModel(app) {
     /** Categoria (tipo de ameaça) selecionada no filtro; null = mostrar todas. */
     var categoriaFiltro by mutableStateOf<String?>(null)
 
+    // ---- Proteção contra troca de SIM ----
+
+    var protecaoSimAtiva by mutableStateOf(false)
+    var trocaSimPendente by mutableStateOf(false)
+    var ultimaVerificacaoSim by mutableStateOf(0L)
+    var temPermissaoTelefone by mutableStateOf(false)
+
     /** Tipos de ameaça presentes no último scan, ordenados, para os chips de filtro. */
     val categorias: List<String>
         get() = ameacas.map { it.tipo }.distinct().sorted()
@@ -52,10 +65,46 @@ class SegurancaViewModel(app: Application) : AndroidViewModel(app) {
     init {
         carregarHistorico()
         carregarPerfisRisco()
+        atualizarEstadoSim()
     }
 
     private fun carregarHistorico() {
         historico = HistoricoStore.listar(getApplication<Application>())
+    }
+
+    /** Relê o estado da proteção contra troca de SIM (chamado ao voltar da tela de permissão). */
+    fun atualizarEstadoSim() {
+        val ctx = getApplication<Application>()
+        protecaoSimAtiva = Preferencias.protecaoSimAtiva(ctx)
+        trocaSimPendente = Preferencias.trocaSimPendente(ctx)
+        ultimaVerificacaoSim = Preferencias.ultimaVerificacaoSim(ctx)
+        temPermissaoTelefone = ContextCompat.checkSelfPermission(
+            ctx, Manifest.permission.READ_PHONE_STATE
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    /** Ativa/desativa a proteção; ao ativar, já faz a primeira verificação. */
+    fun definirProtecaoSim(ativa: Boolean) {
+        val ctx = getApplication<Application>()
+        Preferencias.definirProtecaoSimAtiva(ctx, ativa)
+        if (ativa) {
+            viewModelScope.launch {
+                val resultado = withContext(Dispatchers.IO) {
+                    runCatching { TrocaSimDetector.verificar(ctx) }.getOrNull()
+                }
+                if (resultado == ResultadoTrocaSim.TROCADO) {
+                    Notificacoes.mostrarTrocaSim(ctx)
+                }
+                atualizarEstadoSim()
+            }
+        }
+        atualizarEstadoSim()
+    }
+
+    /** O usuário confirma que a troca de SIM foi ele: limpa o alerta. */
+    fun confirmarTrocaSim() {
+        TrocaSimDetector.confirmarQueFoiUsuario(getApplication())
+        atualizarEstadoSim()
     }
 
     fun carregarPerfisRisco() {

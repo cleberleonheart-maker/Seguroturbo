@@ -48,6 +48,21 @@ private val PALETA_AMOLED = PALETA_ESCURA.copy(
     borda = Color(0xFF1A1A1A)
 )
 
+private val PALETA_HYPERGLASS = Paleta(
+    fundo = Color(0xFF07111F),
+    fundoSuave = Color(0xFF0C1B2D),
+    superficie = Color(0xD9102438),
+    superficieClara = Color(0xB31A3652),
+    borda = Color(0x665BC7FF),
+    ciano = Color(0xFF5BE7FF),
+    roxo = Color(0xFF8AB4FF),
+    verde = Color(0xFF34D399),
+    amarelo = Color(0xFFFBBF24),
+    vermelho = Color(0xFFFB7185),
+    textoClaro = Color(0xFFF2F7FF),
+    textoCinza = Color(0xFFA9BCD1)
+)
+
 private val PALETA_CLARA = Paleta(
     fundo = Color(0xFFF3F6FC),
     fundoSuave = Color(0xFFFFFFFF),
@@ -65,8 +80,8 @@ private val PALETA_CLARA = Paleta(
 
 /**
  * Paleta central do app. As cores são expostas por getters que leem um estado
- * observável (`escuro`), então alternar o tema recompõe automaticamente as telas
- * sem precisar trocar cada `Cores.X` espalhado pelo código.
+ * observável, então alternar o tema recompõe automaticamente as telas sem
+ * precisar trocar cada `Cores.X` espalhado pelo código.
  */
 object Cores {
 
@@ -76,8 +91,12 @@ object Cores {
     var amoled by mutableStateOf(false)
         private set
 
+    var hyperglass by mutableStateOf(false)
+        private set
+
     private val p: Paleta
         get() = when {
+            hyperglass -> PALETA_HYPERGLASS
             escuro && amoled -> PALETA_AMOLED
             escuro -> PALETA_ESCURA
             else -> PALETA_CLARA
@@ -85,11 +104,14 @@ object Cores {
 
     fun definirTema(temaEscuro: Boolean) {
         escuro = temaEscuro
+        amoled = false
+        hyperglass = false
     }
 
     /** Ativa a variação de preto puro (apenas faz efeito no tema escuro). */
     fun definirAmoled(ativo: Boolean) {
         amoled = ativo
+        hyperglass = false
     }
 
     /** Aplica o tema a partir do modo escolhido, seguindo o sistema quando preciso. */
@@ -98,18 +120,27 @@ object Cores {
             com.seguraturbo.app.model.TemaModo.SISTEMA -> {
                 escuro = sistemaEscuro
                 amoled = false
+                hyperglass = false
             }
             com.seguraturbo.app.model.TemaModo.CLARO -> {
                 escuro = false
                 amoled = false
+                hyperglass = false
             }
             com.seguraturbo.app.model.TemaModo.ESCURO -> {
                 escuro = true
                 amoled = false
+                hyperglass = false
             }
             com.seguraturbo.app.model.TemaModo.AMOLED -> {
                 escuro = true
                 amoled = true
+                hyperglass = false
+            }
+            com.seguraturbo.app.model.TemaModo.HYPERGLASS -> {
+                escuro = true
+                amoled = false
+                hyperglass = true
             }
         }
     }

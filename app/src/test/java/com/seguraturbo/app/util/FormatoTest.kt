@@ -39,4 +39,24 @@ class FormatoTest {
         val texto = Formato.tamanho(1024L * 1024 * 1024)
         assertEquals(true, texto.endsWith(" GB"))
     }
+
+    @Test
+    fun tempoEmMinutosSimples() {
+        assertEquals("45min", Formato.tempoMinutos(45))
+    }
+
+    @Test
+    fun tempoComHorasEMinutos() {
+        assertEquals("3h 25min", Formato.tempoMinutos(205))
+    }
+
+    @Test
+    fun tempoHorasExatasSemMinutos() {
+        assertEquals("2h", Formato.tempoMinutos(120))
+    }
+
+    @Test
+    fun tempoNegativoViraZero() {
+        assertEquals("0min", Formato.tempoMinutos(-10))
+    }
 }

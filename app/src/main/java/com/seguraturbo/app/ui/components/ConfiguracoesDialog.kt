@@ -208,7 +208,8 @@ fun ConfiguracoesDialog(
         TemaModo.SISTEMA to R.string.cfg_tema_sistema,
         TemaModo.CLARO to R.string.cfg_tema_claro,
         TemaModo.ESCURO to R.string.cfg_tema_escuro,
-        TemaModo.AMOLED to R.string.cfg_tema_amoled
+        TemaModo.AMOLED to R.string.cfg_tema_amoled,
+        TemaModo.HYPERGLASS to R.string.cfg_tema_hyperglass
     )
 
     AlertDialog(
@@ -290,39 +291,44 @@ fun ConfiguracoesDialog(
                     fontSize = 12.sp
                 )
                 Spacer(Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    opcoesTema.forEach { (opcao, rotuloRes) ->
-                        val selecionado = modo == opcao
-                        val cor = if (selecionado) Cores.Ciano else Cores.TextoCinza
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(cor.copy(alpha = if (selecionado) 0.16f else 0.05f))
-                                .border(
-                                    width = 1.dp,
-                                    color = cor.copy(alpha = if (selecionado) 0.9f else 0.3f),
-                                    shape = RoundedCornerShape(10.dp)
+                opcoesTema.chunked(3).forEach { linha ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        linha.forEach { (opcao, rotuloRes) ->
+                            val selecionado = modo == opcao
+                            val cor = if (selecionado) Cores.Ciano else Cores.TextoCinza
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(cor.copy(alpha = if (selecionado) 0.16f else 0.05f))
+                                    .border(
+                                        width = 1.dp,
+                                        color = cor.copy(alpha = if (selecionado) 0.9f else 0.3f),
+                                        shape = RoundedCornerShape(10.dp)
+                                    )
+                                    .clickable {
+                                        modo = opcao
+                                        Aparencia.temaModo = opcao
+                                        Preferencias.definirTemaModo(ctx, opcao)
+                                        Cores.aplicarModo(opcao, sistemaEscuro)
+                                    }
+                                    .padding(vertical = 10.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    stringResource(rotuloRes),
+                                    color = cor,
+                                    fontSize = if (opcoesTema.size > 3) 11.sp else 13.sp,
+                                    fontWeight = FontWeight.Bold
                                 )
-                                .clickable {
-                                    modo = opcao
-                                    Aparencia.temaModo = opcao
-                                    Preferencias.definirTemaModo(ctx, opcao)
-                                    Cores.aplicarModo(opcao, sistemaEscuro)
-                                }
-                                .padding(vertical = 10.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                stringResource(rotuloRes),
-                                color = cor,
-                                fontSize = if (opcoesTema.size > 3) 11.sp else 13.sp,
-                                fontWeight = FontWeight.Bold
-                            )
+                            }
                         }
+                        repeat(3 - linha.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
 

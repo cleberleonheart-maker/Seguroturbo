@@ -302,6 +302,12 @@ private fun CartaoRede(vm: BenchmarkViewModel) {
                         stringResource(R.string.rede_download_valor, it)
                     )
                 }
+                r.uploadMbps?.let {
+                    LinhaInfo(
+                        stringResource(R.string.rede_upload),
+                        stringResource(R.string.rede_upload_valor, it)
+                    )
+                }
                 if (!r.temDados) {
                     Spacer(Modifier.height(6.dp))
                     Text(

@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">SeguroTurbo</string>
     <string name="splash_slogan">Seguridad • Rendimiento • Benchmark</string>
 
@@ -99,13 +99,15 @@
 
     <!-- Test de red -->
     <string name="rede_titulo">Test de red</string>
-    <string name="rede_desc">Mide la latencia y la velocidad de descarga de tu conexión.</string>
+    <string name="rede_desc">Mide la latencia, la descarga y la subida de tu conexión.</string>
     <string name="rede_btn">Medir red</string>
     <string name="rede_btn_testando">Midiendo…</string>
     <string name="rede_latencia">Latencia</string>
     <string name="rede_latencia_valor">%1$d ms</string>
     <string name="rede_download">Descarga</string>
     <string name="rede_download_valor">%1$.1f Mbps</string>
+    <string name="rede_upload">Subida</string>
+    <string name="rede_upload_valor">%1$.1f Mbps</string>
     <string name="rede_falhou">No se pudo medir. Revisa la conexión.</string>
     <string name="rede_aviso">Los valores varían según la red y el momento; úsalos solo como referencia.</string>
 
@@ -215,11 +217,12 @@
     <string name="cfg_perfil_seguranca_maxima">Seguridad máxima</string>
     <string name="cfg_perfil_aplicado">Perfil "%1$s" aplicado</string>
     <string name="cfg_dark">Tema</string>
-    <string name="cfg_dark_desc">Sigue el sistema o fija el tema neón claro/oscuro (AMOLED usa negro puro para ahorrar batería)</string>
+    <string name="cfg_dark_desc">Sigue el sistema o elige el tema claro, oscuro, AMOLED o HyperGlass</string>
     <string name="cfg_tema_sistema">Sistema</string>
     <string name="cfg_tema_claro">Claro</string>
     <string name="cfg_tema_escuro">Oscuro</string>
     <string name="cfg_tema_amoled">AMOLED</string>
+    <string name="cfg_tema_hyperglass">HyperGlass</string>
     <string name="cfg_font">Tamaño de la fuente</string>
     <string name="cfg_font_desc">Ajusta el tamaño de todos los textos</string>
     <string name="cfg_material_you">Material You (colores dinámicos)</string>
@@ -506,4 +509,121 @@
     <string name="sec_play_integrity_desc">Evaluación local basada en root, bootloader y SELinux. La verificación completa la realiza Google Play.</string>
     <string name="sec_play_integrity_ok">Sin indicios fuertes de compromiso</string>
     <string name="sec_play_integrity_alerta">Indicios que pueden afectar la integridad del dispositivo</string>
+
+    <!-- Navegación (nueva pestaña) -->
+    <string name="nav_bateria">Batería</string>
+
+    <!-- Protección contra cambio de SIM -->
+    <string name="sim_titulo">Protección contra cambio de SIM</string>
+    <string name="sim_desc">Avisa cuando el chip del aparato es cambiado — señal clásica de robo. La referencia del chip queda solo en el aparato.</string>
+    <string name="sim_ativa">Protección activa</string>
+    <string name="sim_inativa">Protección desactivada</string>
+    <string name="sim_sem_permissao">Concede el permiso de teléfono para leer el identificador del chip (ICCID). Sin él, la detección no funciona.</string>
+    <string name="sim_ultima_verificacao">Última verificación: %1$s</string>
+    <string name="sim_troca_detectada">¡Cambio de SIM detectado!</string>
+    <string name="sim_troca_desc">El chip de este aparato cambió desde la última verificación (%1$s). Si no fuiste tú, trata el aparato como comprometido: avisa a tu banco y a tus contactos y revisa las cuentas conectadas.</string>
+    <string name="sim_troca_visto">Entendido, fui yo</string>
+    <string name="sim_sem_data">sin fecha</string>
+    <string name="sec_cat_sim">SIM</string>
+    <string name="notif_canal_sim">Cambio de SIM</string>
+    <string name="notif_canal_sim_desc">Avisos de cambio de chip del aparato</string>
+    <string name="notif_troca_sim_titulo">Cambio de SIM detectado</string>
+    <string name="notif_troca_sim_texto">El chip del aparato cambió. Abre SeguroTurbo para ver los detalles.</string>
+
+    <!-- Auditoría de uso de permisos (AppOps) -->
+    <string name="uso_titulo">Uso de permisos (AppOps)</string>
+    <string name="uso_desc">Muestra lo que el sistema permite ahora: qué apps pueden usar cámara, micrófono, ubicación y más — incluso cuando el uso está bloqueado o ignorado.</string>
+    <string name="uso_abrir">Ver auditoría</string>
+    <string name="uso_carregando">Analizando el AppOps…</string>
+    <string name="uso_vazio">Ninguna app con uso de permisos sensibles liberado o bloqueado.</string>
+    <string name="uso_resumo">Resumen por permiso</string>
+    <string name="uso_apps">Apps</string>
+    <string name="uso_liberado">Liberado</string>
+    <string name="uso_bloqueado">Bloqueado</string>
+    <string name="uso_ignorado">Ignorado</string>
+    <string name="uso_padrao">Sigue el permiso</string>
+    <string name="uso_liberados">%1$d liberados</string>
+    <string name="uso_bloqueados">%1$d bloqueados</string>
+    <string name="uso_aviso">Basado en el AppOps del sistema (la capa real de control). Android 11+ solo muestra las apps visibles.</string>
+
+    <!-- Salud de la batería -->
+    <string name="bat_estado_titulo">Estado actual</string>
+    <string name="bat_indisponivel">Sin datos de la batería</string>
+    <string name="bat_indisponivel_valor">—</string>
+    <string name="bat_nivel_valor">%1$d%%</string>
+    <string name="bat_carregando">Cargando</string>
+    <string name="bat_descarregando">Con batería</string>
+    <string name="bat_cheio">Cargada</string>
+    <string name="bat_status_desconhecido">Estado desconocido</string>
+    <string name="bat_saude_titulo">Salud y hardware</string>
+    <string name="bat_saude">Salud reportada</string>
+    <string name="bat_saude_boa">Buena</string>
+    <string name="bat_saude_superaquecimento">Sobrecalentamiento</string>
+    <string name="bat_saude_morta">Muerta</string>
+    <string name="bat_saude_sobretensao">Sobretensión</string>
+    <string name="bat_saude_falha">Fallo no especificado</string>
+    <string name="bat_saude_fria">Fría</string>
+    <string name="bat_saude_desconhecida">No informada</string>
+    <string name="bat_temperatura">Temperatura</string>
+    <string name="bat_temperatura_valor">%1$.1f °C</string>
+    <string name="bat_tecnologia">Tecnología</string>
+    <string name="bat_carga">Carga restante</string>
+    <string name="bat_carga_valor">%1$d mAh</string>
+    <string name="bat_tensao">Tensión</string>
+    <string name="bat_tensao_valor">%1$.2f V</string>
+    <string name="bat_aviso">Android no expone ciclos de carga sin permisos de sistema; la evaluación combina la salud reportada por el sistema con los picos de temperatura registrados.</string>
+    <string name="bat_tempo_restante">Tiempo restante estimado</string>
+    <string name="bat_tempo_para_carregar">Tiempo hasta cargar</string>
+    <string name="bat_tempo_desc">Estimación del sistema a partir del contador de carga y la corriente media; cambia según el uso.</string>
+    <string name="bat_class_otima">Excelente</string>
+    <string name="bat_class_atencao">Atención</string>
+    <string name="bat_class_critica">Crítica</string>
+    <string name="bat_class_desconhecida">No disponible</string>
+    <string name="bat_hist_titulo">Temperatura registrada</string>
+    <string name="bat_hist_desc">Picos de temperatura observados por la app desde la primera apertura. El calor es el peor enemigo de la batería.</string>
+    <string name="bat_hist_sem_dados">Sin mediciones aún. Abre esta pantalla de vez en cuando para registrar los picos.</string>
+    <string name="bat_hist_max_rotulo">Máxima</string>
+    <string name="bat_hist_max">%1$.1f °C</string>
+    <string name="bat_hist_min_rotulo">Mínima</string>
+    <string name="bat_hist_min">%1$.1f °C</string>
+    <string name="bat_hist_amostras_rotulo">Mediciones</string>
+    <string name="bat_hist_amostras">%1$d</string>
+    <string name="bat_hist_quente">Pico por encima de 45 °C: el calor extremo degrada la batería rápidamente. Evita el sol, fundas gruesas y jugar mientras cargas.</string>
+    <string name="bat_hist_morno">Picos frecuentes por encima de 40 °C aceleran el desgaste de la batería.</string>
+    <string name="bat_dicas_titulo">Consejos para que dure más</string>
+    <string name="bat_dicas" tools:ignore="StringFormatInvalid">• Prefiere usar entre 20% y 80% de carga.\n• Evita el calor: sol, salpicadero del coche y fundas gruesas.\n• No juegues exigente mientras cargas.\n• Usa el cargador original o certificado.\n• ¿Bateria hinchada? Deja de usarla y busca asistencia.</string>
+    <string name="bat_atualizar">Actualizar</string>
+
+    <!-- Verificador de Wi-Fi seguro -->
+    <string name="wifi_titulo">Verificador de Wi‑Fi seguro</string>
+    <string name="wifi_cartao_desc">Comprueba si la red actual y las guardadas usan cifrado fuerte; avisa de redes abiertas y WEP.</string>
+    <string name="wifi_cartao_toque">Toca para verificar</string>
+    <string name="wifi_atual">Red actual</string>
+    <string name="wifi_sem_rede_atual">Ninguna red Wi‑Fi conectada.</string>
+    <string name="wifi_salvas">Redes guardadas</string>
+    <string name="wifi_sem_salvas">Ninguna red guardada (o el sistema ocultó los nombres).</string>
+    <string name="wifi_proximas">Redes cercanas</string>
+    <string name="wifi_proximas_dica">Toca \"Escanear\" para listar las redes de alrededor.</string>
+    <string name="wifi_escanear">Escanear</string>
+    <string name="wifi_escaneando">Escaneando…</string>
+    <string name="wifi_sem_resultado">Ninguna red encontrada (o el sistema limitó el escaneo).</string>
+    <string name="wifi_ssid_oculto">Nombre oculto por el sistema</string>
+    <string name="wifi_sinal">Señal: %1$d dBm</string>
+    <string name="wifi_seg_aberta">Abierta</string>
+    <string name="wifi_seg_wep">WEP (débil)</string>
+    <string name="wifi_seg_fraca">WPA/TKIP (débil)</string>
+    <string name="wifi_seg_boa">Protegida</string>
+    <string name="wifi_seg_forte">Fuerte (WPA3)</string>
+    <string name="wifi_seg_desconhecida">Indeterminada</string>
+    <string name="wifi_dica_aberta">Red sin contraseña: cualquiera en la zona puede usarla e interceptar el tráfico. Evita bancos y cuentas en ella.</string>
+    <string name="wifi_dica_wep">WEP es un cifrado antiguo y quebrado. Cambia tu router a WPA2/WPA3.</string>
+    <string name="wifi_dica_fraca">WPA con TKIP se considera débil; prefiere WPA2/AES o WPA3.</string>
+    <string name="wifi_dica_boa">Cifrado adecuado para uso doméstico.</string>
+    <string name="wifi_dica_forte">Excelente: WPA3, el cifrado más fuerte disponible.</string>
+    <string name="wifi_dica_desconhecida">El sistema no informó el tipo de cifrado de esta red.</string>
+    <string name="wifi_permissao_pendente">Concede el permiso para escanear las redes e inténtalo de nuevo.</string>
+    <string name="wifi_localizacao_desligada">La Ubicación del sistema está desactivada; actívala para escanear las redes cercanas.</string>
+    <string name="wifi_sem_activity">Cierra y vuelve a abrir el verificador para conceder el permiso.</string>
+    <string name="wifi_aviso">Todo queda en el aparato: ningún dato de red se envía a fuera.</string>
+    <string name="wifi_fechar">Cerrar</string>
 </resources>

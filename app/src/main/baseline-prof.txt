@@ -9,7 +9,6 @@ Lcom/seguraturbo/app/ui/MainScreenKt;
 Lcom/seguraturbo/app/ui/splash/SplashScreenKt;
 Lcom/seguraturbo/app/ui/seguranca/SegurancaScreenKt;
 Lcom/seguraturbo/app/ui/gameturbo/GameTurboScreenKt;
-Lcom/seguraturbo/app/ui/galinha/GalinhaScreenKt;
 Lcom/seguraturbo/app/ui/iptv/IptvScreenKt;
 Lcom/seguraturbo/app/ui/benchmark/BenchmarkScreenKt;
 Lcom/seguraturbo/app/ui/config/ConfiguracoesScreenKt;

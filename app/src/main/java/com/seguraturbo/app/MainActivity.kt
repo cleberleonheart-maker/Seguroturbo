@@ -34,10 +34,14 @@ import com.seguraturbo.app.util.AcoesSistema
 import com.seguraturbo.app.util.PerfisJogosStore
 import com.seguraturbo.app.util.ModoConcentracao
 import com.seguraturbo.app.util.BloqueioTela
+import com.seguraturbo.app.util.ResultadoTrocaSim
+import com.seguraturbo.app.util.TrocaSimDetector
 import com.seguraturbo.app.service.PermissaoSobreposicao
 import com.seguraturbo.app.service.ServicoBarraJogo
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
@@ -72,6 +76,18 @@ class MainActivity : ComponentActivity() {
             AgendadorAtualizacao.cancelar(this)
         }
         try { if (Preferencias.dndAgendadoAtivo(this)) com.seguraturbo.app.util.DndAgendador.agendar(this) } catch (_: Exception) {}
+
+        // Verifica a troca de SIM (proteção anti-roubo) ao abrir o app.
+        if (Preferencias.protecaoSimAtiva(this)) {
+            lifecycleScope.launch {
+                val resultado = withContext(Dispatchers.IO) {
+                    runCatching { TrocaSimDetector.verificar(this@MainActivity) }.getOrNull()
+                }
+                if (resultado == ResultadoTrocaSim.TROCADO) {
+                    Notificacoes.mostrarTrocaSim(this@MainActivity)
+                }
+            }
+        }
 
         abaInicial.value = abaDe(intent)
         AtalhoPendente.acao = AtalhoAcao.de(intent.getStringExtra("acao"))
@@ -159,6 +175,7 @@ class MainActivity : ComponentActivity() {
     private fun abaDe(intent: Intent?): Int = when (intent?.getStringExtra("tela")) {
         "game_turbo" -> 1
         "benchmark" -> 2
+        "bateria" -> 3
         else -> 0
     }
 }

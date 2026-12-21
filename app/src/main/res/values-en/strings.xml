@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">SeguroTurbo</string>
     <string name="splash_slogan">Security • Performance • Benchmark</string>
 
@@ -99,13 +99,15 @@
 
     <!-- Network test -->
     <string name="rede_titulo">Network test</string>
-    <string name="rede_desc">Measures your connection\'s latency and download speed.</string>
+    <string name="rede_desc">Measures your connection\'s latency, download and upload speed.</string>
     <string name="rede_btn">Test network</string>
     <string name="rede_btn_testando">Measuring…</string>
     <string name="rede_latencia">Latency</string>
     <string name="rede_latencia_valor">%1$d ms</string>
     <string name="rede_download">Download</string>
     <string name="rede_download_valor">%1$.1f Mbps</string>
+    <string name="rede_upload">Upload</string>
+    <string name="rede_upload_valor">%1$.1f Mbps</string>
     <string name="rede_falhou">Couldn\'t measure. Check your connection.</string>
     <string name="rede_aviso">Values vary with the network and time; use as a reference only.</string>
 
@@ -215,11 +217,12 @@
     <string name="cfg_perfil_seguranca_maxima">Maximum security</string>
     <string name="cfg_perfil_aplicado">Profile "%1$s" applied</string>
     <string name="cfg_dark">Theme</string>
-    <string name="cfg_dark_desc">Follow the system or set the light/dark neon theme (AMOLED uses pure black to save battery)</string>
+    <string name="cfg_dark_desc">Follow the system or choose the light, dark, AMOLED, or HyperGlass theme</string>
     <string name="cfg_tema_sistema">System</string>
     <string name="cfg_tema_claro">Light</string>
     <string name="cfg_tema_escuro">Dark</string>
     <string name="cfg_tema_amoled">AMOLED</string>
+    <string name="cfg_tema_hyperglass">HyperGlass</string>
     <string name="cfg_font">Font size</string>
     <string name="cfg_font_desc">Adjusts the size of all texts</string>
     <string name="cfg_material_you">Material You (dynamic colors)</string>
@@ -506,4 +509,121 @@
     <string name="sec_play_integrity_desc">Local assessment based on root, bootloader and SELinux. Full verification is done by Google Play.</string>
     <string name="sec_play_integrity_ok">No strong signs of compromise</string>
     <string name="sec_play_integrity_alerta">Signs that may affect device integrity</string>
+
+    <!-- Navigation (new tab) -->
+    <string name="nav_bateria">Battery</string>
+
+    <!-- SIM swap protection -->
+    <string name="sim_titulo">SIM swap protection</string>
+    <string name="sim_desc">Warns when the device SIM is swapped — a classic theft signal. The SIM reference stays only on the device.</string>
+    <string name="sim_ativa">Protection on</string>
+    <string name="sim_inativa">Protection off</string>
+    <string name="sim_sem_permissao">Grant the phone permission to read the chip identifier (ICCID). Without it, detection cannot work.</string>
+    <string name="sim_ultima_verificacao">Last check: %1$s</string>
+    <string name="sim_troca_detectada">SIM swap detected!</string>
+    <string name="sim_troca_desc">The SIM in this device changed since the last check (%1$s). If it wasn\'t you, treat the device as compromised: notify your bank and contacts and review the accounts connected to it.</string>
+    <string name="sim_troca_visto">Got it, it was me</string>
+    <string name="sim_sem_data">no date</string>
+    <string name="sec_cat_sim">SIM</string>
+    <string name="notif_canal_sim">SIM swap</string>
+    <string name="notif_canal_sim_desc">Alerts about device SIM swaps</string>
+    <string name="notif_troca_sim_titulo">SIM swap detected</string>
+    <string name="notif_troca_sim_texto">The device SIM changed. Open SeguroTurbo to see the details.</string>
+
+    <!-- Permission usage audit (AppOps) -->
+    <string name="uso_titulo">Permission usage (AppOps)</string>
+    <string name="uso_desc">Shows what the system allows right now: which apps can use camera, microphone, location and more — including when usage is blocked or ignored.</string>
+    <string name="uso_abrir">View audit</string>
+    <string name="uso_carregando">Analyzing AppOps…</string>
+    <string name="uso_vazio">No apps with sensitive permission usage allowed or blocked.</string>
+    <string name="uso_resumo">Summary by permission</string>
+    <string name="uso_apps">Apps</string>
+    <string name="uso_liberado">Allowed</string>
+    <string name="uso_bloqueado">Blocked</string>
+    <string name="uso_ignorado">Ignored</string>
+    <string name="uso_padrao">Follows the permission</string>
+    <string name="uso_liberados">%1$d allowed</string>
+    <string name="uso_bloqueados">%1$d blocked</string>
+    <string name="uso_aviso">Based on the system AppOps (the real enforcement layer). Android 11+ only shows visible apps.</string>
+
+    <!-- Battery health -->
+    <string name="bat_estado_titulo">Current state</string>
+    <string name="bat_indisponivel">No battery data</string>
+    <string name="bat_indisponivel_valor">—</string>
+    <string name="bat_nivel_valor">%1$d%%</string>
+    <string name="bat_carregando">Charging</string>
+    <string name="bat_descarregando">On battery</string>
+    <string name="bat_cheio">Charged</string>
+    <string name="bat_status_desconhecido">Unknown status</string>
+    <string name="bat_saude_titulo">Health and hardware</string>
+    <string name="bat_saude">Reported health</string>
+    <string name="bat_saude_boa">Good</string>
+    <string name="bat_saude_superaquecimento">Overheating</string>
+    <string name="bat_saude_morta">Dead</string>
+    <string name="bat_saude_sobretensao">Overvoltage</string>
+    <string name="bat_saude_falha">Unspecified failure</string>
+    <string name="bat_saude_fria">Cold</string>
+    <string name="bat_saude_desconhecida">Not reported</string>
+    <string name="bat_temperatura">Temperature</string>
+    <string name="bat_temperatura_valor">%1$.1f °C</string>
+    <string name="bat_tecnologia">Technology</string>
+    <string name="bat_carga">Remaining charge</string>
+    <string name="bat_carga_valor">%1$d mAh</string>
+    <string name="bat_tensao">Voltage</string>
+    <string name="bat_tensao_valor">%1$.2f V</string>
+    <string name="bat_aviso">Android does not expose charge cycles without system permissions; the assessment combines the health reported by the system with the temperature peaks recorded.</string>
+    <string name="bat_tempo_restante">Estimated time left</string>
+    <string name="bat_tempo_para_carregar">Time until full</string>
+    <string name="bat_tempo_desc">System estimate from the charge counter and average current; changes with usage.</string>
+    <string name="bat_class_otima">Great</string>
+    <string name="bat_class_atencao">Caution</string>
+    <string name="bat_class_critica">Critical</string>
+    <string name="bat_class_desconhecida">Unavailable</string>
+    <string name="bat_hist_titulo">Recorded temperature</string>
+    <string name="bat_hist_desc">Temperature peaks observed by the app since the first launch. Heat is the battery\'s worst enemy.</string>
+    <string name="bat_hist_sem_dados">No measurements yet. Open this screen from time to time to record the peaks.</string>
+    <string name="bat_hist_max_rotulo">Maximum</string>
+    <string name="bat_hist_max">%1$.1f °C</string>
+    <string name="bat_hist_min_rotulo">Minimum</string>
+    <string name="bat_hist_min">%1$.1f °C</string>
+    <string name="bat_hist_amostras_rotulo">Measurements</string>
+    <string name="bat_hist_amostras">%1$d</string>
+    <string name="bat_hist_quente">Peak above 45 °C: extreme heat degrades the battery quickly. Avoid sun, thick cases and gaming while charging.</string>
+    <string name="bat_hist_morno">Frequent peaks above 40 °C speed up battery wear.</string>
+    <string name="bat_dicas_titulo">Tips to last longer</string>
+    <string name="bat_dicas" tools:ignore="StringFormatInvalid">• Try to use between 20% and 80% charge.\n• Avoid heat: sun, car dashboard and thick cases.\n• Don\'t game heavily while charging.\n• Use the original or certified charger.\n• Swollen battery? Stop using it and seek service.</string>
+    <string name="bat_atualizar">Refresh</string>
+
+    <!-- Secure Wi-Fi checker -->
+    <string name="wifi_titulo">Secure Wi‑Fi checker</string>
+    <string name="wifi_cartao_desc">Checks whether the current and saved networks use strong encryption; warns about open and WEP networks.</string>
+    <string name="wifi_cartao_toque">Tap to check</string>
+    <string name="wifi_atual">Current network</string>
+    <string name="wifi_sem_rede_atual">No Wi‑Fi network connected.</string>
+    <string name="wifi_salvas">Saved networks</string>
+    <string name="wifi_sem_salvas">No saved networks (or the system hid the names).</string>
+    <string name="wifi_proximas">Nearby networks</string>
+    <string name="wifi_proximas_dica">Tap \"Scan\" to list the networks around you.</string>
+    <string name="wifi_escanear">Scan</string>
+    <string name="wifi_escaneando">Scanning…</string>
+    <string name="wifi_sem_resultado">No networks found (or the system rate-limited the scan).</string>
+    <string name="wifi_ssid_oculto">Name hidden by the system</string>
+    <string name="wifi_sinal">Signal: %1$d dBm</string>
+    <string name="wifi_seg_aberta">Open</string>
+    <string name="wifi_seg_wep">WEP (weak)</string>
+    <string name="wifi_seg_fraca">WPA/TKIP (weak)</string>
+    <string name="wifi_seg_boa">Protected</string>
+    <string name="wifi_seg_forte">Strong (WPA3)</string>
+    <string name="wifi_seg_desconhecida">Unknown</string>
+    <string name="wifi_dica_aberta">Network without a password: anyone nearby can use it and intercept traffic. Avoid banking and accounts on it.</string>
+    <string name="wifi_dica_wep">WEP is old, broken encryption. Switch your router to WPA2/WPA3.</string>
+    <string name="wifi_dica_fraca">WPA with TKIP is considered weak; prefer WPA2/AES or WPA3.</string>
+    <string name="wifi_dica_boa">Adequate encryption for home use.</string>
+    <string name="wifi_dica_forte">Excellent: WPA3, the strongest encryption available.</string>
+    <string name="wifi_dica_desconhecida">The system did not report the encryption type of this network.</string>
+    <string name="wifi_permissao_pendente">Grant the permission to scan networks and try again.</string>
+    <string name="wifi_localizacao_desligada">System Location is off; turn it on to scan nearby networks.</string>
+    <string name="wifi_sem_activity">Close and reopen the checker to grant the permission.</string>
+    <string name="wifi_aviso">Everything stays on the device: no network data is sent anywhere.</string>
+    <string name="wifi_fechar">Close</string>
 </resources>

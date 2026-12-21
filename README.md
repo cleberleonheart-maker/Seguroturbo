@@ -35,18 +35,22 @@ Também dá para baixar o APK direto das
 [**releases do GitHub**](https://github.com/cleberleonheart-maker/Seguroturbo/releases/latest).
 
 
-Aplicativo Android que une três módulos em um só app, com tema futurista neon:
+Aplicativo Android que une quatro módulos em um só app, com tema futurista neon:
 
 1. **Segurança** — verifica de verdade o estado do aparelho (root, bloqueio de tela,
    acessibilidade, instalação de fontes desconhecidas, opções de desenvolvedor, apps com
    permissões sensíveis e cache acumulado), mostra uma **pontuação 0–100** e permite
-   **corrigir** cada alerta abrindo a tela de configuração correspondente.
+   **corrigir** cada alerta abrindo a tela de configuração correspondente. Inclui
+   **proteção contra troca de SIM** (anti-roubo), **auditoria de uso de permissões**
+   (AppOps) e **verificador de Wi‑Fi seguro** (redes abertas e WEP).
 2. **Game Turbo** — modo jogo e "otimização", listando os **jogos realmente instalados**
    no dispositivo, permitindo **abrir o jogo** com um toque e mostrando o status real de
    **otimização de bateria** (Doze) com atalho para ajustar.
 3. **Benchmark** — mede de verdade a **CPU**, a **GPU (OpenGL ES offscreen)** e a
    velocidade do **armazenamento** (I/O), combinando com dados reais do aparelho num
    placar estilo AnTuTu, com histórico em gráfico e compartilhamento do resultado.
+4. **Bateria** — saúde da bateria: estado atual, saúde reportada pelo sistema,
+   temperatura, histórico de picos de calor e dicas para a bateria durar mais.
 
 ## Tecnologias
 
@@ -354,7 +358,7 @@ Aplicativo Android que une três módulos em um só app, com tema futurista neon
   - Status real de **otimização de bateria** com atalho de ajuste.
   - Jogos otimizados agora **persistem** entre execuções.
 - **Visual/UX**:
-  - **Tema claro/escuro** com botão ⚙️ na barra superior.
+  - **Temas claro, escuro, AMOLED e HyperGlass** com botão ⚙️ na barra superior.
   - **Tamanho da fonte** ajustável (Pequena / Normal / Grande) via `LocalDensity`.
 
 ## Novidades da versão 1.3

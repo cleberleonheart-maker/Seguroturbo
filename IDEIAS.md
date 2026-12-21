@@ -23,6 +23,14 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
 - [x] **Inventário exportável de apps + permissões** (v1.32): gera CSV (`InventarioCsv.kt`,
       reaproveitando `RelatorioCsv.kt`) com os apps visíveis e seus grupos de permissão
       sensível, tudo offline.
+- [x] **Alerta de troca de SIM** (v1.38): guarda a referência do chip (ICCID) e avisa
+      (notificação + alerta no scan) quando ele é trocado — anti-roubo. A referência
+      fica só no aparelho.
+- [x] **Auditoria de uso de permissões (AppOps)** (v1.38): mostra o que o sistema
+      permite **agora** (câmera, microfone, localização, SMS…), incluindo os usos
+      bloqueados ou ignorados na hora (`AuditoriaUsoAppOps.kt`).
+- [x] **Verificador de Wi‑Fi seguro** (v1.38): classifica a criptografia da rede atual,
+      das salvas e das próximas (`WifiSeguroChecker.kt`); alerta redes abertas e WEP.
 
 ## Desempenho / Game Turbo
 
@@ -61,7 +69,12 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
 - [x] **Atalhos dinâmicos** (v1.34): long-press no ícone → "Escanear", "Limpar RAM",
       "Testar rede".
 - [x] **Modo escuro AMOLED** (v1.34): preto puro para economizar bateria em telas OLED.
+- [x] **Tema HyperGlass**: paleta azul-vidro com superfícies translúcidas.
 - [x] **Filtro de alertas por categoria** (v1.34) na tela de Segurança.
+- [x] **Aba Saúde da bateria** (v1.38): estado atual, saúde reportada pelo sistema,
+      temperatura, histórico de picos de calor e dicas de conservação (`SaudeBateria.kt`,
+      `ui/bateria/`). O Android não expõe ciclos de carga publicamente, então a
+      avaliação combina saúde reportada + picos de temperatura — sem inventar números.
 
 ## Qualidade / engenharia
 
@@ -79,6 +92,42 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
 - [x] **Página de changelog** no GitHub Pages do repositório F-Droid.
 - [ ] **Reabrir o MR oficial do F-Droid** (a partir de 16/01/2027, com o template
       de "New app").
+
+## Novas propostas (v1.38+)
+
+- [ ] **Auditoria de certificados de usuário**: ~~listar as CAs adicionadas pelo
+      usuário ao trust store~~ — **inviável com APIs públicas**: o Android não
+      expõe a lista de CAs de usuário para apps comuns (só a UI de Configurações).
+      Fica registrado para reavaliar se surgir API pública.
+- [x] **Monitor de apps novos por scan** (v1.38): snapshot dos pacotes visíveis a
+      cada varredura (`MonitorAppsNovos.kt`); quando aparece app instalado desde
+      o último scan, o alerta aparece no resultado (risco MÉDIO se já tiver
+      permissão sensível concedida, BAIXO caso contrário). Primeiro scan só
+      registra a base, sem alarme. Tudo offline, sem permissão extra.
+- [ ] **Detectar apps duplicados/clones**: mesmo pacote em work profile ou
+      launchers paralelos.
+- [ ] **Kill switch de permissões**: atalho direto para a tela de permissões dos
+      apps de maior risco, para revogar em 1 toque.
+- [x] **Tempo estimado restante/carregamento** (v1.38): na aba Saúde da bateria,
+      estimativa honesta a partir do contador de carga (`BATTERY_PROPERTY_CHARGE_COUNTER`)
+      e da corrente média (`BATTERY_PROPERTY_CURRENT_AVERAGE`) do sistema — o
+      Android não tem API pública de "tempo restante", então calculamos e
+      descartamos valores absurdos em vez de inventar número (`SaudeBateria.estimarTempoMinutos`).
+- [ ] **Alerta de limite de carga (80/90%)**: receiver do broadcast sticky
+      `ACTION_BATTERY_CHANGED` avisando ao atingir o limite escolhido.
+- [ ] **Quick Settings tile**: `TileService` para "Escanear" e "Limpar RAM" na
+      barra de notificações.
+- [x] **Upload no teste de rede** (v1.38): `BenchmarkRede.kt` agora mede também
+      upload (POST de 1 MB ao endpoint `__up` do Cloudflare, com limite de 8 s;
+      conexões mais lentas que o limite devolvem "não foi possível medir" em vez
+      de número enviesado).
+- [ ] **Teste de throttling térmico**: carga contínua na CPU medindo queda de
+      performance + temperatura.
+- [ ] **Ping ao vivo na barra flutuante**: latência em jogos online na barra do
+      Game Turbo (já mostra rede up/down).
+- [ ] **Mais idiomas** (alemão, italiano): strings já em pt/en/es/fr.
+- [ ] **Auditoria TalkBack**: checar labels de acessibilidade nas telas principais.
+- [ ] **Metadata F-Droid traduzida** (pt/en/es/fr) na ficha do repositório.
 
 ## Feito
 
@@ -120,6 +169,14 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
 - [x] **Perfil de risco por app** (v1.33): nível alto/médio/baixo cruzando internet e
       permissões sensíveis, com resumo no cartão e ordenação por risco no diálogo.
 - [x] **Tema AMOLED, filtro de alertas, perfil de dispositivo e atalhos no ícone** (v1.34).
+- [x] **Proteção contra troca de SIM, auditoria de uso (AppOps), verificador de Wi‑Fi
+      seguro e aba Saúde da bateria** (v1.38).
+- [x] **Tempo estimado de bateria** (v1.38): restante/até carregar na aba Saúde da
+      bateria, com estimativa honesta a partir dos dados do sistema.
+- [x] **Upload no teste de rede** (v1.38): latência + download + upload no cartão
+      de rede do Benchmark.
+- [x] **Monitor de apps novos entre scans** (v1.38): retrato de pacotes a cada
+      varredura e alerta único quando algo é instalado no meio do caminho.
 
 ## Novas ideias (propostas)
 

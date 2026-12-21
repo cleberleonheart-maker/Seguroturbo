@@ -71,7 +71,7 @@ class BenchmarkViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Mede latência e velocidade de download (rede real). */
+    /** Mede latência, download e upload (rede real). */
     fun testarRede() {
         if (testandoRede) return
         viewModelScope.launch {
@@ -84,13 +84,19 @@ class BenchmarkViewModel(app: Application) : AndroidViewModel(app) {
                 val download = r.downloadMbps?.let {
                     String.format(java.util.Locale.getDefault(), "%.1f", it)
                 } ?: "?"
+                val upload = r.uploadMbps?.let {
+                    String.format(java.util.Locale.getDefault(), "%.1f", it)
+                }
                 HistoricoStore.adicionar(
                     getApplication<Application>(),
                     HistoricoEntrada(
                         tipo = HistoricoEntrada.Tipo.BENCHMARK,
                         data = System.currentTimeMillis(),
                         titulo = "Rede: $download Mbps",
-                        detalhe = "Latência ${r.latenciaMs ?: "?"} ms"
+                        detalhe = buildString {
+                            append("Latência ${r.latenciaMs ?: "?"} ms")
+                            if (upload != null) append(" · Upload $upload Mbps")
+                        }
                     )
                 )
                 carregarHistorico()

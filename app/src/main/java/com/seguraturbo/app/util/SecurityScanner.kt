@@ -26,6 +26,8 @@ import kotlinx.coroutines.withContext
  *  - Rede: Wi‑Fi aberto, VPN e DNS privado
  *  - apps com permissões sensíveis
  *  - stalkerware/ratware conhecidos (lista curada, offline) e combinações incomuns
+ *  - apps instalados desde a última varredura (monitor de apps novos)
+ *  - troca de SIM pendente (proteção anti-roubo)
  *  - cache/temporários acumulados
  *
  * (Não é um antivírus: não analisa assinaturas de malware — é educativo.)
@@ -169,6 +171,21 @@ object SecurityScanner {
                     ". Confira se você confia em todos eles.",
                 acao = AcaoConfig.APPS,
                 peso = 12
+            )
+        }
+
+        verificarAppsNovos(ctx)?.let { encontradas += it }
+
+        if (Preferencias.trocaSimPendente(ctx)) {
+            encontradas += Threat(
+                nome = "Troca de SIM detectada",
+                tipo = "SIM",
+                risco = "ALTO",
+                descricao = "O chip do aparelho mudou desde a última verificação da " +
+                    "proteção contra troca de SIM. Se não foi você, trate o aparelho " +
+                    "como comprometido: avise seu banco e seus contatos e revise as " +
+                    "contas conectadas a ele.",
+                peso = 25
             )
         }
 
@@ -334,6 +351,60 @@ object SecurityScanner {
         }
     } catch (e: Exception) {
         null
+    }
+
+    /**
+     * Compara os apps visíveis com o retrato do scan anterior: quando algo foi
+     * instalado entre uma varredura e outra, avisa (com risco maior se o app
+     * novo já tem permissão sensível concedida). O retrato é atualizado a cada
+     * scan, então o alerta aparece uma única vez. No primeiro scan apenas
+     * registramos a base, sem alarme.
+     */
+    private fun verificarAppsNovos(ctx: Context): Threat? {
+        val atual = try {
+            MonitorAppsNovos.pacotesVisiveis(ctx)
+        } catch (e: Exception) {
+            return null
+        }
+        if (atual.isEmpty()) return null
+        val anterior = Preferencias.appsSnapshot(ctx)
+        Preferencias.definirAppsSnapshot(ctx, atual)
+        if (anterior.isEmpty()) return null
+        val novos = MonitorAppsNovos.diferenca(anterior, atual).novos
+        if (novos.isEmpty()) return null
+
+        val pm = ctx.packageManager
+        val comPermissao = novos.filter {
+            AuditoriaPermissoes.gruposConcedidos(pm, it).isNotEmpty()
+        }
+        val nomes = novos.take(3).joinToString(", ") { rotuloApp(pm, it) } +
+            if (novos.size > 3) "…" else ""
+        val sensiveis = if (comPermissao.isNotEmpty()) {
+            " Pelo menos ${comPermissao.size} deles já tem permissão sensível concedida."
+        } else {
+            ""
+        }
+        return Threat(
+            nome = if (comPermissao.isNotEmpty()) {
+                "${novos.size} app(s) novo(s) com permissões sensíveis"
+            } else {
+                "${novos.size} app(s) novo(s) desde o último scan"
+            },
+            tipo = "APPS",
+            risco = if (comPermissao.isNotEmpty()) "MÉDIO" else "BAIXO",
+            descricao = "Foram instalados apps desde a última varredura: $nomes.$sensiveis " +
+                "Confira se você reconhece todos; se não reconhecer, desinstale.",
+            acao = AcaoConfig.APPS,
+            peso = if (comPermissao.isNotEmpty()) 12 else 5
+        )
+    }
+
+    /** Nome amigável de um pacote (usa o próprio pacote como reserva). */
+    private fun rotuloApp(pm: PackageManager, pacote: String): String = try {
+        val info = pm.getApplicationInfo(pacote, 0)
+        runCatching { info.loadLabel(pm).toString() }.getOrDefault(pacote)
+    } catch (e: Exception) {
+        pacote
     }
 
     /**

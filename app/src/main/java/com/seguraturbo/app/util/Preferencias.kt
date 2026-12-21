@@ -351,6 +351,85 @@ object Preferencias {
     fun totalMinutosGameTurbo(ctx: Context): Long = Armazenamento.lerLongo(ctx, K_METRICA_TOTAL_MIN, 0L)
     fun totalSessoesGameTurbo(ctx: Context): Int = Armazenamento.lerInteiro(ctx, K_METRICA_SESSOES, 0)
 
+    // ---- Monitor de apps novos entre scans ----
+    private const val K_APPS_SNAPSHOT = "apps_snapshot"
+
+    /** Retrato dos apps visíveis do scan anterior (vazio = nunca escaneou). */
+    fun appsSnapshot(ctx: Context): Set<String> =
+        Armazenamento.lerConjunto(ctx, K_APPS_SNAPSHOT, emptySet())
+
+    fun definirAppsSnapshot(ctx: Context, pacotes: Set<String>) {
+        Armazenamento.gravarConjunto(ctx, K_APPS_SNAPSHOT, pacotes)
+    }
+
+    // ---- Proteção contra troca de SIM ----
+    private const val K_SIM_PROTECAO = "sim_protecao_ativa"
+    private const val K_SIM_REFERENCIA = "sim_referencia"
+    private const val K_SIM_TROCA_PENDENTE = "sim_troca_pendente"
+    private const val K_SIM_ULTIMA_TROCA = "sim_ultima_troca"
+    private const val K_SIM_ULTIMA_VERIFICACAO = "sim_ultima_verificacao"
+
+    fun protecaoSimAtiva(ctx: Context): Boolean =
+        Armazenamento.lerBooleano(ctx, K_SIM_PROTECAO, false)
+
+    fun definirProtecaoSimAtiva(ctx: Context, ativa: Boolean) {
+        Armazenamento.gravarBooleano(ctx, K_SIM_PROTECAO, ativa)
+        if (!ativa) Armazenamento.remover(ctx, K_SIM_REFERENCIA)
+    }
+
+    /** Referência (serial/ICCID) do SIM guardada na última verificação. */
+    fun referenciaSim(ctx: Context): String? =
+        Armazenamento.lerTexto(ctx, K_SIM_REFERENCIA, null)
+
+    fun definirReferenciaSim(ctx: Context, valor: String) {
+        Armazenamento.gravarTexto(ctx, K_SIM_REFERENCIA, valor)
+    }
+
+    /** true quando uma troca foi detectada e ainda não foi confirmada. */
+    fun trocaSimPendente(ctx: Context): Boolean =
+        Armazenamento.lerBooleano(ctx, K_SIM_TROCA_PENDENTE, false)
+
+    fun definirTrocaSimPendente(ctx: Context, pendente: Boolean) {
+        Armazenamento.gravarBooleano(ctx, K_SIM_TROCA_PENDENTE, pendente)
+    }
+
+    fun ultimaTrocaSim(ctx: Context): Long =
+        Armazenamento.lerLongo(ctx, K_SIM_ULTIMA_TROCA, 0L)
+
+    fun definirUltimaTrocaSim(ctx: Context, quando: Long) {
+        Armazenamento.gravarLongo(ctx, K_SIM_ULTIMA_TROCA, quando)
+    }
+
+    fun ultimaVerificacaoSim(ctx: Context): Long =
+        Armazenamento.lerLongo(ctx, K_SIM_ULTIMA_VERIFICACAO, 0L)
+
+    fun definirUltimaVerificacaoSim(ctx: Context, quando: Long) {
+        Armazenamento.gravarLongo(ctx, K_SIM_ULTIMA_VERIFICACAO, quando)
+    }
+
+    // ---- Histórico de temperatura da bateria ----
+    private const val K_BAT_AMOSTRAS = "bateria_amostras"
+    private const val K_BAT_TEMP_MAX = "bateria_temp_max"
+    private const val K_BAT_TEMP_MAX_EM = "bateria_temp_max_em"
+    private const val K_BAT_TEMP_MIN = "bateria_temp_min"
+    private const val K_BAT_TEMP_MIN_EM = "bateria_temp_min_em"
+
+    fun historicoTemperatura(ctx: Context): HistoricoTemperatura = HistoricoTemperatura(
+        amostras = Armazenamento.lerInteiro(ctx, K_BAT_AMOSTRAS, 0),
+        max = Armazenamento.lerFloat(ctx, K_BAT_TEMP_MAX, Float.NaN).takeIf { !it.isNaN() },
+        maxEm = Armazenamento.lerLongo(ctx, K_BAT_TEMP_MAX_EM, 0L),
+        min = Armazenamento.lerFloat(ctx, K_BAT_TEMP_MIN, Float.NaN).takeIf { !it.isNaN() },
+        minEm = Armazenamento.lerLongo(ctx, K_BAT_TEMP_MIN_EM, 0L)
+    )
+
+    fun gravarHistoricoTemperatura(ctx: Context, historico: HistoricoTemperatura) {
+        Armazenamento.gravarInteiro(ctx, K_BAT_AMOSTRAS, historico.amostras)
+        historico.max?.let { Armazenamento.gravarFloat(ctx, K_BAT_TEMP_MAX, it) }
+        Armazenamento.gravarLongo(ctx, K_BAT_TEMP_MAX_EM, historico.maxEm)
+        historico.min?.let { Armazenamento.gravarFloat(ctx, K_BAT_TEMP_MIN, it) }
+        Armazenamento.gravarLongo(ctx, K_BAT_TEMP_MIN_EM, historico.minEm)
+    }
+
     // ---- Material You (cores dinâmicas) ----
     private const val K_MATERIAL_YOU = "material_you_ativo"
     fun materialYouAtivo(ctx: Context): Boolean = Armazenamento.lerBooleano(ctx, K_MATERIAL_YOU, false)

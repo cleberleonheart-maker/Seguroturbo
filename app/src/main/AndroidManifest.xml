@@ -80,6 +80,25 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 
+    <!-- Lê o identificador do chip (ICCID) para a proteção contra troca de
+         SIM. O usuário concede em tempo de execução ao ativar a proteção. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!-- Lista as redes Wi‑Fi próximas no verificador de Wi‑Fi seguro. No
+         Android 13+ esta permissão (normal) substitui a de localização no
+         scan de Wi‑Fi. -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
+
+    <!-- Até o Android 12 o sistema exige a permissão de Localização para
+         mostrar os nomes das redes Wi‑Fi. No Android 13+ não é mais usada.
+         A permissão grossa (COARSE) é declarada junto porque o Android 12+
+         permite ao usuário conceder só a localização aproximada; sem ela o
+         lint exige as duas quando FINE está declarada. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"
+        android:maxSdkVersion="32" />
+
     <!-- Permite encerrar os processos em segundo plano dos apps escolhidos pelo
          usuário na "Limpeza de RAM". É uma permissão normal, sem prompt. -->
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />

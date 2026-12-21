@@ -1,13 +1,15 @@
 package com.seguraturbo.app.ui.seguranca
 
+import android.Manifest
+import android.app.Activity
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import android.content.Context
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -27,8 +29,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,10 +43,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.app.ActivityCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.seguraturbo.app.R
 import com.seguraturbo.app.model.AcaoConfig
@@ -56,11 +64,14 @@ import com.seguraturbo.app.ui.components.PermissoesDialog
 import com.seguraturbo.app.ui.components.SeloStatus
 import com.seguraturbo.app.ui.components.SenhasVazadasDialog
 import com.seguraturbo.app.ui.components.TituloSecao
+import com.seguraturbo.app.ui.components.UsoPermissoesDialog
+import com.seguraturbo.app.ui.components.WifiSeguroDialog
 import com.seguraturbo.app.ui.theme.Cores
 import com.seguraturbo.app.util.AcoesSistema
 import com.seguraturbo.app.util.AtalhoAcao
 import com.seguraturbo.app.util.AtalhoPendente
 import com.seguraturbo.app.util.AuditoriaPermissoes
+import com.seguraturbo.app.util.Formato
 import com.seguraturbo.app.util.RiscoApp
 import com.seguraturbo.app.util.RelatorioImagem
 import com.seguraturbo.app.util.RelatorioPdf
@@ -72,7 +83,19 @@ fun SegurancaScreen(vm: SegurancaViewModel = viewModel()) {
     var selecionada by remember { mutableStateOf<Threat?>(null) }
     var mostrarPermissoes by remember { mutableStateOf(false) }
     var mostrarSenhasVazadas by remember { mutableStateOf(false) }
+    var mostrarUsoAppOps by remember { mutableStateOf(false) }
+    var mostrarWifiSeguro by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+
+    // Ao voltar da tela de permissão, revalida o estado da proteção SIM.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observador = LifecycleEventObserver { _, evento ->
+            if (evento == Lifecycle.Event.ON_RESUME) vm.atualizarEstadoSim()
+        }
+        lifecycleOwner.lifecycle.addObserver(observador)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observador) }
+    }
 
     // Atalho "Escanear" do ícone: dispara a varredura ao abrir a tela.
     LaunchedEffect(Unit) {
@@ -93,6 +116,10 @@ fun SegurancaScreen(vm: SegurancaViewModel = viewModel()) {
     ) {
         item { CartaoStatus(vm, pulso) }
 
+        if (vm.trocaSimPendente) {
+            item { CartaoTrocaSimDetectada(vm) }
+        }
+
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 BotaoNeon(
@@ -112,6 +139,12 @@ fun SegurancaScreen(vm: SegurancaViewModel = viewModel()) {
         }
 
         item { CartaoAuditoriaPermissoes(vm, { mostrarPermissoes = true }) }
+
+        item { CartaoUsoAppOps({ mostrarUsoAppOps = true }) }
+
+        item { CartaoWifiSeguro({ mostrarWifiSeguro = true }) }
+
+        item { CartaoTrocaSim(vm, contexto) }
 
         item { CartaoSenhasVazadas({ mostrarSenhasVazadas = true }) }
 
@@ -230,6 +263,12 @@ fun SegurancaScreen(vm: SegurancaViewModel = viewModel()) {
     }
     if (mostrarSenhasVazadas) {
         SenhasVazadasDialog { mostrarSenhasVazadas = false }
+    }
+    if (mostrarUsoAppOps) {
+        UsoPermissoesDialog(onFechar = { mostrarUsoAppOps = false })
+    }
+    if (mostrarWifiSeguro) {
+        WifiSeguroDialog(onFechar = { mostrarWifiSeguro = false })
     }
 }
 
@@ -466,6 +505,7 @@ private fun rotuloCategoria(tipo: String): String = when (tipo) {
     "APPS" -> stringResource(R.string.sec_cat_apps)
     "TELA" -> stringResource(R.string.sec_cat_tela)
     "LIXO" -> stringResource(R.string.sec_cat_lixo)
+    "SIM" -> stringResource(R.string.sec_cat_sim)
     else -> tipo
 }
 
@@ -498,6 +538,159 @@ private fun CartaoAmeaca(ameaca: Threat, onAbrir: () -> Unit, onCorrigir: () -> 
                 cor = cor,
                 modifier = Modifier.fillMaxWidth().height(44.dp)
             )
+        }
+    }
+}
+
+/** Alerta vermelho: o chip do aparelho mudou desde a última verificação. */
+@Composable
+private fun CartaoTrocaSimDetectada(vm: SegurancaViewModel) {
+    CartaoFuturista {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("🚨", fontSize = 24.sp)
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.sim_troca_detectada),
+                    color = Cores.Vermelho,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    stringResource(
+                        R.string.sim_troca_desc,
+                        if (vm.ultimaVerificacaoSim > 0) {
+                            Formato.data(vm.ultimaVerificacaoSim)
+                        } else {
+                            stringResource(R.string.sim_sem_data)
+                        }
+                    ),
+                    color = Cores.TextoCinza,
+                    fontSize = 12.sp
+                )
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        BotaoNeon(
+            texto = stringResource(R.string.sim_troca_visto),
+            onClick = { vm.confirmarTrocaSim() },
+            cor = Cores.Vermelho,
+            modifier = Modifier.fillMaxWidth().height(44.dp)
+        )
+    }
+}
+
+/** Cartão da proteção contra troca de SIM (com a chave de ativação). */
+@Composable
+private fun CartaoTrocaSim(vm: SegurancaViewModel, contexto: Context) {
+    CartaoFuturista {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.sim_titulo),
+                    color = Cores.TextoClaro,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    stringResource(
+                        if (vm.protecaoSimAtiva) R.string.sim_ativa else R.string.sim_inativa
+                    ),
+                    color = if (vm.protecaoSimAtiva) Cores.Verde else Cores.TextoCinza,
+                    fontSize = 12.sp
+                )
+            }
+            Switch(
+                checked = vm.protecaoSimAtiva,
+                onCheckedChange = { ativo ->
+                    if (ativo && !vm.temPermissaoTelefone) {
+                        val activity = contexto as? Activity
+                        if (activity != null) {
+                            ActivityCompat.requestPermissions(
+                                activity,
+                                arrayOf(Manifest.permission.READ_PHONE_STATE),
+                                41
+                            )
+                        }
+                    }
+                    vm.definirProtecaoSim(ativo)
+                }
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(R.string.sim_desc),
+            color = Cores.TextoCinza,
+            fontSize = 12.sp
+        )
+        if (vm.protecaoSimAtiva && !vm.temPermissaoTelefone) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.sim_sem_permissao),
+                color = Cores.Amarelo,
+                fontSize = 11.sp
+            )
+        }
+        if (vm.protecaoSimAtiva && vm.temPermissaoTelefone && vm.ultimaVerificacaoSim > 0) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.sim_ultima_verificacao, Formato.data(vm.ultimaVerificacaoSim)),
+                color = Cores.TextoCinza,
+                fontSize = 11.sp
+            )
+        }
+    }
+}
+
+/** Cartão da auditoria de uso de permissões (AppOps). */
+@Composable
+private fun CartaoUsoAppOps(onAbrir: () -> Unit) {
+    CartaoFuturista {
+        TituloSecao(stringResource(R.string.uso_titulo))
+        Spacer(Modifier.height(10.dp))
+        Text(
+            stringResource(R.string.uso_desc),
+            color = Cores.TextoCinza,
+            fontSize = 12.sp
+        )
+        Spacer(Modifier.height(12.dp))
+        BotaoNeon(
+            texto = stringResource(R.string.uso_abrir),
+            onClick = onAbrir,
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+/** Cartão do verificador de Wi‑Fi seguro. */
+@Composable
+private fun CartaoWifiSeguro(onAbrir: () -> Unit) {
+    CartaoFuturista(onClick = onAbrir) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.wifi_titulo),
+                    color = Cores.TextoClaro,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    stringResource(R.string.wifi_cartao_desc),
+                    color = Cores.TextoCinza,
+                    fontSize = 12.sp
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    stringResource(R.string.wifi_cartao_toque),
+                    color = Cores.Ciano,
+                    fontSize = 11.sp
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            SeloStatus("OFFLINE", Cores.Verde)
         }
     }
 }
