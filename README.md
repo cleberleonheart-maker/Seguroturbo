@@ -61,6 +61,25 @@ Aplicativo Android que une quatro módulos em um só app, com tema futurista neo
 - **SDK alvo:** 34 (Android 14)
 - **Otimização:** R8 / minify + shrinkResources no release
 
+## Novidades da versão 1.38
+
+- **Proteção contra troca de SIM** (anti-roubo): o app guarda a referência do
+  chip **só no aparelho** e avisa — com notificação e alerta no scan — quando o
+  chip é trocado.
+- **Auditoria de uso de permissões (AppOps)**: mostra o que o sistema permite
+  **agora** em relação a câmera, microfone, localização e SMS, incluindo usos
+  bloqueados ou ignorados na hora.
+- **Verificador de Wi‑Fi seguro**: classifica a criptografia da rede atual, das
+  salvas e das próximas, e alerta redes abertas e WEP.
+- **Aba Saúde da bateria**: estado atual, saúde reportada pelo sistema,
+  temperatura, histórico de picos de calor e dicas de conservação.
+- **Tempo estimado da bateria**: quanto falta para a carga zerar (ou completar),
+  estimado com os dados do sistema — sem inventar números.
+- **Upload no teste de rede**: o teste de rede do Benchmark agora mede latência,
+  download e upload.
+- **Monitor de apps novos**: cada scan registra os apps instalados e avisa
+  quando algo é instalado desde a última varredura.
+
 ## Novidades da versão 1.37
 
 - **Verificador de senhas vazadas offline**: agora vem com um dicionário local de
