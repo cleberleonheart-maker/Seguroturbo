@@ -430,6 +430,28 @@ object Preferencias {
         Armazenamento.gravarLongo(ctx, K_BAT_TEMP_MIN_EM, historico.minEm)
     }
 
+    // ---- Alerta de limite de carga ----
+    private const val K_LIMITE_CARGA = "limite_carga"
+    private const val K_CARGA_AVISADA = "carga_avisada"
+
+    /** Limite de carga escolhido em % (0 = desligado). */
+    fun limiteCarga(ctx: Context): Int =
+        Armazenamento.lerInteiro(ctx, K_LIMITE_CARGA, 0)
+
+    /** Trocar o limite (ou reativar o alerta) reinicia o ciclo de aviso. */
+    fun definirLimiteCarga(ctx: Context, valor: Int) {
+        Armazenamento.gravarInteiro(ctx, K_LIMITE_CARGA, valor)
+        definirCargaAvisada(ctx, false)
+    }
+
+    /** true quando o ciclo de carga atual já recebeu o aviso. */
+    fun cargaAvisada(ctx: Context): Boolean =
+        Armazenamento.lerBooleano(ctx, K_CARGA_AVISADA, false)
+
+    fun definirCargaAvisada(ctx: Context, avisada: Boolean) {
+        Armazenamento.gravarBooleano(ctx, K_CARGA_AVISADA, avisada)
+    }
+
     // ---- Material You (cores dinâmicas) ----
     private const val K_MATERIAL_YOU = "material_you_ativo"
     fun materialYouAtivo(ctx: Context): Boolean = Armazenamento.lerBooleano(ctx, K_MATERIAL_YOU, false)

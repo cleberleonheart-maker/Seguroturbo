@@ -113,8 +113,11 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
       e da corrente média (`BATTERY_PROPERTY_CURRENT_AVERAGE`) do sistema — o
       Android não tem API pública de "tempo restante", então calculamos e
       descartamos valores absurdos em vez de inventar número (`SaudeBateria.estimarTempoMinutos`).
-- [ ] **Alerta de limite de carga (80/90%)**: receiver do broadcast sticky
-      `ACTION_BATTERY_CHANGED` avisando ao atingir o limite escolhido.
+- [x] **Alerta de limite de carga (80/90%)** (v1.39): receiver do broadcast sticky
+      `ACTION_BATTERY_CHANGED` (registrado em `SeguroTurboApp.onCreate`) avisa uma
+      vez por ciclo de carga ao atingir o limite escolhido na aba Saúde da bateria
+      (`LimiteCarga.kt` com a regra pura + testes). Se o sistema matar o processo,
+      a avaliação volta no próximo lançamento do app.
 - [x] **Quick Settings tile** (v1.39): `TileService` para "Escanear" e "Limpar RAM"
       na barra de notificações (`TileEscanear.kt`, `TileLimparRam.kt`), reusando o
       contrato dos atalhos do ícone (extras "tela"/"acao" já consumidos pelas telas).
@@ -180,6 +183,8 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
       varredura e alerta único quando algo é instalado no meio do caminho.
 - [x] **Quick Settings tile** (v1.39): escanear e limpar RAM pela barra de
       notificações, sem abrir o app primeiro.
+- [x] **Alerta de limite de carga** (v1.39): notificação única ao carregar até
+      80%/90% (escolhido pelo usuário), com reset automático a cada ciclo.
 
 ## Novas ideias (propostas)
 

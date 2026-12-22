@@ -18,9 +18,11 @@ object Notificacoes {
     const val CANAL_ATUALIZACAO = "seguraturbo_atualizacao"
     const val CANAL_JOGO = "seguraturbo_jogo"
     const val CANAL_SIM = "seguraturbo_sim"
+    const val CANAL_CARGA = "seguraturbo_carga"
     private const val ID_LEMBRETE = 1001
     private const val ID_ATUALIZACAO = 1002
     private const val ID_TROCA_SIM = 1003
+    private const val ID_CARGA = 1004
 
     fun criarCanal(ctx: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -160,6 +162,51 @@ object Notificacoes {
 
         try {
             NotificationManagerCompat.from(ctx).notify(ID_TROCA_SIM, notificacao)
+        } catch (e: SecurityException) {
+            // Permissão de notificação revogada entre a checagem e o envio.
+        }
+    }
+
+    private fun criarCanalCarga(ctx: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val mgr = ctx.getSystemService(NotificationManager::class.java) ?: return
+            if (mgr.getNotificationChannel(CANAL_CARGA) == null) {
+                val canal = NotificationChannel(
+                    CANAL_CARGA,
+                    ctx.getString(R.string.notif_canal_carga),
+                    NotificationManager.IMPORTANCE_DEFAULT
+                ).apply {
+                    description = ctx.getString(R.string.notif_canal_carga_desc)
+                }
+                mgr.createNotificationChannel(canal)
+            }
+        }
+    }
+
+    /** Avisa que a bateria atingiu o limite de carga escolhido. */
+    fun mostrarLimiteCarga(ctx: Context, nivel: Int) {
+        criarCanalCarga(ctx)
+        if (!NotificationManagerCompat.from(ctx).areNotificationsEnabled()) return
+
+        val abrir = Intent(ctx, MainActivity::class.java)
+        val pending = PendingIntent.getActivity(
+            ctx,
+            4,
+            abrir,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val notificacao = NotificationCompat.Builder(ctx, CANAL_CARGA)
+            .setSmallIcon(R.drawable.ic_battery)
+            .setContentTitle(ctx.getString(R.string.notif_limite_titulo))
+            .setContentText(ctx.getString(R.string.notif_limite_texto, nivel))
+            .setContentIntent(pending)
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .build()
+
+        try {
+            NotificationManagerCompat.from(ctx).notify(ID_CARGA, notificacao)
         } catch (e: SecurityException) {
             // Permissão de notificação revogada entre a checagem e o envio.
         }

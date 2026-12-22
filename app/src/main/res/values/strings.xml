@@ -539,6 +539,10 @@
     <string name="notif_canal_sim_desc">Avisos de troca de chip do aparelho</string>
     <string name="notif_troca_sim_titulo">Troca de SIM detectada</string>
     <string name="notif_troca_sim_texto">O chip do aparelho mudou. Abra o SeguroTurbo para ver os detalhes.</string>
+    <string name="notif_canal_carga">Limite de carga</string>
+    <string name="notif_canal_carga_desc">Avisos quando a bateria atinge o limite escolhido</string>
+    <string name="notif_limite_titulo">Limite de carga atingido</string>
+    <string name="notif_limite_texto">A bateria está em %1$d%%. Boa hora para desconectar e preservar a vida útil.</string>
 
     <!-- Auditoria de uso de permissões (AppOps) -->
     <string name="uso_titulo">Uso de permissões (AppOps)</string>
@@ -585,6 +589,9 @@
     <string name="bat_tempo_restante">Tempo restante estimado</string>
     <string name="bat_tempo_para_carregar">Tempo até carregar</string>
     <string name="bat_tempo_desc">Estimativa do sistema a partir do contador de carga e da corrente média; muda conforme o uso.</string>
+    <string name="bat_limite_titulo">Limite de carga</string>
+    <string name="bat_limite_desc">Avisar uma vez quando a carga chegar ao limite escolhido. Desconectar cedo ajuda a preservar a bateria.</string>
+    <string name="bat_limite_off">Desligado</string>
     <string name="bat_class_otima">Ótima</string>
     <string name="bat_class_atencao">Atenção</string>
     <string name="bat_class_critica">Crítica</string>

@@ -539,6 +539,10 @@
     <string name="notif_canal_sim_desc">Alerts about device SIM swaps</string>
     <string name="notif_troca_sim_titulo">SIM swap detected</string>
     <string name="notif_troca_sim_texto">The device SIM changed. Open SeguroTurbo to see the details.</string>
+    <string name="notif_canal_carga">Charge limit</string>
+    <string name="notif_canal_carga_desc">Alerts when the battery reaches the chosen limit</string>
+    <string name="notif_limite_titulo">Charge limit reached</string>
+    <string name="notif_limite_texto">The battery is at %1$d%%. Good time to unplug and preserve battery health.</string>
 
     <!-- Permission usage audit (AppOps) -->
     <string name="uso_titulo">Permission usage (AppOps)</string>
@@ -585,6 +589,9 @@
     <string name="bat_tempo_restante">Estimated time left</string>
     <string name="bat_tempo_para_carregar">Time until full</string>
     <string name="bat_tempo_desc">System estimate from the charge counter and average current; changes with usage.</string>
+    <string name="bat_limite_titulo">Charge limit</string>
+    <string name="bat_limite_desc">Warn once when the charge reaches the chosen limit. Unplugging early helps preserve the battery.</string>
+    <string name="bat_limite_off">Off</string>
     <string name="bat_class_otima">Great</string>
     <string name="bat_class_atencao">Caution</string>
     <string name="bat_class_critica">Critical</string>

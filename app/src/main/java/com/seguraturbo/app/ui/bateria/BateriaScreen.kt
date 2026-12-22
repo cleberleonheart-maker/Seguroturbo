@@ -1,6 +1,10 @@
 package com.seguraturbo.app.ui.bateria
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -8,13 +12,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -68,6 +75,8 @@ fun BateriaScreen(vm: BateriaViewModel = viewModel()) {
         }
 
         item { CartaoTemperatura(vm.historico) }
+
+        item { CartaoLimiteCarga(vm) }
 
         item {
             BotaoNeon(
@@ -257,6 +266,53 @@ private fun CartaoTemperatura(historico: HistoricoTemperatura) {
                     color = Cores.Amarelo,
                     fontSize = 12.sp
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CartaoLimiteCarga(vm: BateriaViewModel) {
+    CartaoFuturista {
+        TituloSecao(stringResource(R.string.bat_limite_titulo))
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(R.string.bat_limite_desc),
+            color = Cores.TextoCinza,
+            fontSize = 12.sp
+        )
+        Spacer(Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // 0 = desligado; 80/90 são valores fixos (não dependem de idioma).
+            val opcoes = listOf(
+                Triple(0, R.string.bat_limite_off, null),
+                Triple(80, null, "80%"),
+                Triple(90, null, "90%")
+            )
+            opcoes.forEach { (valor, rotuloRes, rotuloDireto) ->
+                val selecionado = vm.limiteCarga == valor
+                val cor = if (selecionado) Cores.Ciano else Cores.TextoCinza
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(cor.copy(alpha = if (selecionado) 0.16f else 0.05f))
+                        .border(
+                            width = 1.dp,
+                            color = cor.copy(alpha = if (selecionado) 0.9f else 0.3f),
+                            shape = RoundedCornerShape(10.dp)
+                        )
+                        .clickable { vm.definirLimiteCarga(valor) }
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        rotuloRes?.let { stringResource(it) } ?: rotuloDireto.orEmpty(),
+                        color = cor,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }

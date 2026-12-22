@@ -539,6 +539,10 @@
     <string name="notif_canal_sim_desc">Alertes de changement de puce de l\'appareil</string>
     <string name="notif_troca_sim_titulo">Changement de SIM détecté</string>
     <string name="notif_troca_sim_texto">La puce de l\'appareil a changé. Ouvrez SeguroTurbo pour voir les détails.</string>
+    <string name="notif_canal_carga">Limite de charge</string>
+    <string name="notif_canal_carga_desc">Alertes lorsque la batterie atteint la limite choisie</string>
+    <string name="notif_limite_titulo">Limite de charge atteinte</string>
+    <string name="notif_limite_texto">La batterie est à %1$d%%. Bon moment pour débrancher et préserver sa durée de vie.</string>
 
     <!-- Audit d\'utilisation des autorisations (AppOps) -->
     <string name="uso_titulo">Utilisation des autorisations (AppOps)</string>
@@ -585,6 +589,9 @@
     <string name="bat_tempo_restante">Temps restant estimé</string>
     <string name="bat_tempo_para_carregar">Temps avant charge complète</string>
     <string name="bat_tempo_desc">Estimation du système à partir du compteur de charge et du courant moyen ; évolue selon l\'utilisation.</string>
+    <string name="bat_limite_titulo">Limite de charge</string>
+    <string name="bat_limite_desc">Prévenir une fois lorsque la charge atteint la limite choisie. Débrancher tôt aide à préserver la batterie.</string>
+    <string name="bat_limite_off">Désactivé</string>
     <string name="bat_class_otima">Excellente</string>
     <string name="bat_class_atencao">Attention</string>
     <string name="bat_class_critica">Critique</string>
