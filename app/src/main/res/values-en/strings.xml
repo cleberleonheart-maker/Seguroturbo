@@ -462,6 +462,16 @@
         <item>Icon shortcuts (long press): Scan, Free RAM and Test network.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_38_novidades">
+        <item>SIM swap protection (anti-theft): the chip reference stays only on the device and the app warns you — with a notification and a scan alert — when the chip is swapped.</item>
+        <item>Permission usage audit (AppOps): what the system allows right now for camera, microphone, location and SMS, including uses blocked or ignored at the moment.</item>
+        <item>Secure Wi‑Fi checker: classifies the encryption of the current network, the saved ones and the nearby ones, and warns about open networks and WEP.</item>
+        <item>Battery health tab: current state, health reported by the system, temperature, heat peak history and conservation tips.</item>
+        <item>Estimated battery time: how long until the charge runs out (or completes), from system data — no invented numbers.</item>
+        <item>Upload in the network test: the Benchmark network test now measures latency, download and upload.</item>
+        <item>New app monitor: each scan records the installed apps and warns when something is installed since the last scan.</item>
+    </string-array>
+    <string-array name="changelog_1_38_correcoes" />
     <string-array name="changelog_1_37_novidades">
         <item>Offline leaked password checker: it now ships with a local dictionary of breached passwords and shows up on the Security screen. The password never leaves the device.</item>
         <item>Automatic battery mode that restores everything as it was: when the battery mode ends, every setting goes back to its original value — including the changes you made afterwards.</item>

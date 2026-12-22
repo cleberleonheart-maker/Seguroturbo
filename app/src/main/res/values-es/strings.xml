@@ -462,6 +462,16 @@
         <item>Accesos directos del icono (pulsación larga): Escanear, Liberar RAM y Probar red.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_38_novidades">
+        <item>Protección contra cambio de SIM (antirrobo): la referencia del chip queda solo en el dispositivo y la app avisa —con notificación y alerta en el escaneo— cuando el chip es cambiado.</item>
+        <item>Auditoría de uso de permisos (AppOps): lo que el sistema permite ahora respecto a cámara, micrófono, ubicación y SMS, incluidos usos bloqueados o ignorados en el momento.</item>
+        <item>Verificador de Wi‑Fi seguro: clasifica el cifrado de la red actual, de las guardadas y de las próximas, y avisa de redes abiertas y WEP.</item>
+        <item>Pestaña Salud de la batería: estado actual, salud reportada por el sistema, temperatura, histórico de picos de calor y consejos de conservación.</item>
+        <item>Tiempo estimado de batería: cuánto falta para que la carga se agote (o se complete), con los datos del sistema —sin inventar números.</item>
+        <item>Subida en el test de red: el test de red del Benchmark ahora mide latencia, descarga y subida.</item>
+        <item>Monitor de apps nuevas: cada escaneo registra las apps instaladas y avisa cuando algo se instala desde el último escaneo.</item>
+    </string-array>
+    <string-array name="changelog_1_38_correcoes" />
     <string-array name="changelog_1_37_novidades">
         <item>Verificador de contraseñas filtradas sin conexión: ahora incluye un diccionario local de contraseñas filtradas y aparece en la pantalla de Seguridad. La contraseña nunca sale del dispositivo.</item>
         <item>Modo automático de batería que lo deja todo como estaba: al salir del modo batería, cada ajuste vuelve a su valor original — incluidos los cambios que hiciste después.</item>

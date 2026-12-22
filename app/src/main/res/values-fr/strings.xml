@@ -462,6 +462,16 @@
         <item>Raccourcis de l\'icône (appui long) : Analyser, Libérer la RAM et Tester le réseau.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_38_novidades">
+        <item>Protection contre le changement de SIM (antivol) : la référence de la SIM reste uniquement sur l\'appareil et l\'app prévient — par notification et alerte lors de l\'analyse — lorsque la SIM est changée.</item>
+        <item>Audit d\'utilisation des autorisations (AppOps) : ce que le système autorise maintenant pour la caméra, le micro, la localisation et les SMS, y compris les utilisations bloquées ou ignorées sur le moment.</item>
+        <item>Vérificateur de Wi‑Fi sécurisé : classe le chiffrement du réseau actuel, des réseaux enregistrés et des proches, et alerte sur les réseaux ouverts et WEP.</item>
+        <item>Onglet Santé de la batterie : état actuel, santé signalée par le système, température, historique des pics de chaleur et conseils de conservation.</item>
+        <item>Temps de batterie estimé : combien de temps avant que la charge ne soit épuisée (ou complète), à partir des données du système — sans inventer de chiffres.</item>
+        <item>Envoi dans le test réseau : le test réseau du Benchmark mesure maintenant la latence, le téléchargement et l\'envoi.</item>
+        <item>Moniteur de nouvelles apps : chaque analyse enregistre les apps installées et prévient quand quelque chose est installé depuis la dernière analyse.</item>
+    </string-array>
+    <string-array name="changelog_1_38_correcoes" />
     <string-array name="changelog_1_37_novidades">
         <item>Vérificateur de mots de passe divulgués hors ligne : il embarque maintenant un dictionnaire local de mots de passe divulgués et apparaît sur l\'écran Sécurité. Le mot de passe ne quitte jamais l\'appareil.</item>
         <item>Mode batterie automatique qui restaure tout à l\'identique : à la sortie du mode batterie, chaque réglage retrouve sa valeur d\'origine — y compris les modifications faites ensuite.</item>

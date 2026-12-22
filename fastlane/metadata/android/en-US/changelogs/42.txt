@@ -1,0 +1,7 @@
+- SIM swap protection (anti-theft): the chip reference stays only on the device and the app warns you — with a notification and a scan alert — when the chip is swapped.
+- Permission usage audit (AppOps): what the system allows right now for camera, microphone, location and SMS, including uses blocked or ignored at the moment.
+- Secure Wi‑Fi checker: classifies the encryption of the current network, the saved ones and the nearby ones, and warns about open networks and WEP.
+- Battery health tab: current state, health reported by the system, temperature, heat peak history and conservation tips.
+- Estimated battery time: how long until the charge runs out (or completes), from system data — no invented numbers.
+- Upload in the network test: the Benchmark network test now measures latency, download and upload.
+- New app monitor: each scan records the installed apps and warns when something is installed since the last scan.

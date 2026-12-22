@@ -1,0 +1,7 @@
+- Protección contra cambio de SIM (antirrobo): la referencia del chip queda solo en el dispositivo y la app avisa —con notificación y alerta en el escaneo— cuando el chip es cambiado.
+- Auditoría de uso de permisos (AppOps): lo que el sistema permite ahora respecto a cámara, micrófono, ubicación y SMS, incluidos usos bloqueados o ignorados en el momento.
+- Verificador de Wi‑Fi seguro: clasifica el cifrado de la red actual, de las guardadas y de las próximas, y avisa de redes abiertas y WEP.
+- Pestaña Salud de la batería: estado actual, salud reportada por el sistema, temperatura, histórico de picos de calor y consejos de conservación.
+- Tiempo estimado de batería: cuánto falta para que la carga se agote (o se complete), con los datos del sistema —sin inventar números.
+- Subida en el test de red: el test de red del Benchmark ahora mide latencia, descarga y subida.
+- Monitor de apps nuevas: cada escaneo registra las apps instaladas y avisa cuando algo se instala desde el último escaneo.

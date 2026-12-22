@@ -1,0 +1,7 @@
+- Protection contre le changement de SIM (antivol) : la référence de la SIM reste uniquement sur l'appareil et l'app prévient — par notification et alerte lors de l'analyse — lorsque la SIM est changée.
+- Audit d'utilisation des autorisations (AppOps) : ce que le système autorise maintenant pour la caméra, le micro, la localisation et les SMS, y compris les utilisations bloquées ou ignorées sur le moment.
+- Vérificateur de Wi‑Fi sécurisé : classe le chiffrement du réseau actuel, des réseaux enregistrés et des proches, et alerte sur les réseaux ouverts et WEP.
+- Onglet Santé de la batterie : état actuel, santé signalée par le système, température, historique des pics de chaleur et conseils de conservation.
+- Temps de batterie estimé : combien de temps avant que la charge ne soit épuisée (ou complète), à partir des données du système — sans inventer de chiffres.
+- Envoi dans le test réseau : le test réseau du Benchmark mesure maintenant la latence, le téléchargement et l'envoi.
+- Moniteur de nouvelles apps : chaque analyse enregistre les apps installées et prévient quand quelque chose est installé depuis la dernière analyse.
