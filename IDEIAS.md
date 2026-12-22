@@ -115,8 +115,9 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
       descartamos valores absurdos em vez de inventar número (`SaudeBateria.estimarTempoMinutos`).
 - [ ] **Alerta de limite de carga (80/90%)**: receiver do broadcast sticky
       `ACTION_BATTERY_CHANGED` avisando ao atingir o limite escolhido.
-- [ ] **Quick Settings tile**: `TileService` para "Escanear" e "Limpar RAM" na
-      barra de notificações.
+- [x] **Quick Settings tile** (v1.39): `TileService` para "Escanear" e "Limpar RAM"
+      na barra de notificações (`TileEscanear.kt`, `TileLimparRam.kt`), reusando o
+      contrato dos atalhos do ícone (extras "tela"/"acao" já consumidos pelas telas).
 - [x] **Upload no teste de rede** (v1.38): `BenchmarkRede.kt` agora mede também
       upload (POST de 1 MB ao endpoint `__up` do Cloudflare, com limite de 8 s;
       conexões mais lentas que o limite devolvem "não foi possível medir" em vez
@@ -177,6 +178,8 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
       de rede do Benchmark.
 - [x] **Monitor de apps novos entre scans** (v1.38): retrato de pacotes a cada
       varredura e alerta único quando algo é instalado no meio do caminho.
+- [x] **Quick Settings tile** (v1.39): escanear e limpar RAM pela barra de
+      notificações, sem abrir o app primeiro.
 
 ## Novas ideias (propostas)
 

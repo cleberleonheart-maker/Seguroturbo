@@ -199,6 +199,29 @@
             android:exported="false"
             android:foregroundServiceType="mediaProjection" />
 
+        <!-- Tiles do Quick Settings: escanear e limpar RAM pela barra de
+             notificações (o usuário adiciona cada um no editor de tiles). -->
+        <service
+            android:name=".service.TileEscanear"
+            android:exported="true"
+            android:icon="@drawable/ic_security"
+            android:label="@string/atalho_escanear"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".service.TileLimparRam"
+            android:exported="true"
+            android:icon="@drawable/ic_game_turbo"
+            android:label="@string/atalho_limpar_ram"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Pede o consentimento de captura de tela (transparente). -->
         <activity
             android:name=".service.PedirCapturaActivity"
