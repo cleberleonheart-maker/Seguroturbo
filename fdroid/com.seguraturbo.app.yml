@@ -41,6 +41,11 @@ RepoType: git
 Repo: https://github.com/cleberleonheart-maker/Seguroturbo.git
 
 Builds:
+  - versionName: '1.39'
+    versionCode: 43
+    commit: e46349713f87d0b42c6f6ef5b01a8b2df7c2cd53
+    gradle:
+      - yes
   - versionName: '1.38'
     versionCode: 42
     commit: 203deb1ade836397231c11de561cdacbadfd95ac
@@ -79,7 +84,7 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.38
-CurrentVersionCode: 42
+CurrentVersion: 1.39
+CurrentVersionCode: 43
 
 AllowedAPKSigningKeys: 3d548ee14413160b178d801ea467e7c0d4bcb4d9d91b0bfa1a02c279ec0b1d9f
