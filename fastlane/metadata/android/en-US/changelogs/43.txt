@@ -1,0 +1,2 @@
+- Quick Settings tiles: scan and clear RAM from the notification shade, without opening the app first.
+- Charge limit alert: choose 80% or 90% in the battery health tab and get a one-time-per-cycle notice when the charge reaches the limit.

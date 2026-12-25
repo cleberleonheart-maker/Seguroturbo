@@ -462,6 +462,11 @@
         <item>Accesos directos del icono (pulsación larga): Escanear, Liberar RAM y Probar red.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_39_novidades">
+        <item>Tiles de ajustes rápidos: escanear y limpiar RAM desde la barra de notificaciones, sin abrir la app primero.</item>
+        <item>Alerta de límite de carga: elige 80% o 90% en la pestaña Salud de la batería y recibe un aviso (uno por ciclo) cuando la carga alcance el límite.</item>
+    </string-array>
+    <string-array name="changelog_1_39_correcoes" />
     <string-array name="changelog_1_38_novidades">
         <item>Protección contra cambio de SIM (antirrobo): la referencia del chip queda solo en el dispositivo y la app avisa —con notificación y alerta en el escaneo— cuando el chip es cambiado.</item>
         <item>Auditoría de uso de permisos (AppOps): lo que el sistema permite ahora respecto a cámara, micrófono, ubicación y SMS, incluidos usos bloqueados o ignorados en el momento.</item>

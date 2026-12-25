@@ -1,0 +1,2 @@
+- Tiles des réglages rapides : analyse et nettoyage RAM depuis le barre de notifications, sans ouvrir l'app d'abord.
+- Alerte de limite de charge : choisissez 80 % ou 90 % dans l'onglet Santé de la batterie et recevez un avis (une fois par cycle) quand la charge atteint la limite.

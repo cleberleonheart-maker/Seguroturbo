@@ -462,6 +462,11 @@
         <item>Atalhos no ícone (toque longo): Escanear, Limpar RAM e Testar rede.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_39_novidades">
+        <item>Quick Settings tile: escanear e limpar RAM pela barra de notificações, sem abrir o app primeiro.</item>
+        <item>Alerta de limite de carga: escolha 80% ou 90% na aba Saúde da bateria e receba um aviso (uma vez por ciclo) quando a carga chegar ao limite.</item>
+    </string-array>
+    <string-array name="changelog_1_39_correcoes" />
     <string-array name="changelog_1_38_novidades">
         <item>Proteção contra troca de SIM (anti-roubo): a referência do chip fica só no aparelho e o app avisa — com notificação e alerta no scan — quando o chip é trocado.</item>
         <item>Auditoria de uso de permissões (AppOps): o que o sistema permite agora em relação a câmera, microfone, localização e SMS, incluindo usos bloqueados ou ignorados na hora.</item>

@@ -462,6 +462,11 @@
         <item>Raccourcis de l\'icône (appui long) : Analyser, Libérer la RAM et Tester le réseau.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_39_novidades">
+        <item>Tiles des réglages rapides : analyse et nettoyage RAM depuis le barre de notifications, sans ouvrir l\'app d\'abord.</item>
+        <item>Alerte de limite de charge : choisissez 80 % ou 90 % dans l\'onglet Santé de la batterie et recevez un avis (une fois par cycle) quand la charge atteint la limite.</item>
+    </string-array>
+    <string-array name="changelog_1_39_correcoes" />
     <string-array name="changelog_1_38_novidades">
         <item>Protection contre le changement de SIM (antivol) : la référence de la SIM reste uniquement sur l\'appareil et l\'app prévient — par notification et alerte lors de l\'analyse — lorsque la SIM est changée.</item>
         <item>Audit d\'utilisation des autorisations (AppOps) : ce que le système autorise maintenant pour la caméra, le micro, la localisation et les SMS, y compris les utilisations bloquées ou ignorées sur le moment.</item>

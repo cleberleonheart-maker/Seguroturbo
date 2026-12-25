@@ -1,0 +1,2 @@
+- Quick Settings tile: escanear e limpar RAM pela barra de notificações, sem abrir o app primeiro.
+- Alerta de limite de carga: escolha 80% ou 90% na aba Saúde da bateria e receba um aviso (uma vez por ciclo) quando a carga chegar ao limite.

@@ -462,6 +462,11 @@
         <item>Icon shortcuts (long press): Scan, Free RAM and Test network.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_39_novidades">
+        <item>Quick Settings tiles: scan and clear RAM from the notification shade, without opening the app first.</item>
+        <item>Charge limit alert: choose 80% or 90% in the battery health tab and get a one-time-per-cycle notice when the charge reaches the limit.</item>
+    </string-array>
+    <string-array name="changelog_1_39_correcoes" />
     <string-array name="changelog_1_38_novidades">
         <item>SIM swap protection (anti-theft): the chip reference stays only on the device and the app warns you — with a notification and a scan alert — when the chip is swapped.</item>
         <item>Permission usage audit (AppOps): what the system allows right now for camera, microphone, location and SMS, including uses blocked or ignored at the moment.</item>

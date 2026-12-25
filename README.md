@@ -61,6 +61,14 @@ Aplicativo Android que une quatro módulos em um só app, com tema futurista neo
 - **SDK alvo:** 34 (Android 14)
 - **Otimização:** R8 / minify + shrinkResources no release
 
+## Novidades da versão 1.39
+
+- **Quick Settings tile**: tiles "Escanear" e "Limpar RAM" na barra de
+  notificações — abrem o app direto na ação, sem navegar pelos menus.
+- **Alerta de limite de carga**: escolha 80% ou 90% na aba Saúde da bateria e
+  receba uma notificação (uma vez por ciclo de carga) quando a carga chegar ao
+  limite — ajuda a preservar a vida útil da bateria.
+
 ## Novidades da versão 1.38
 
 - **Proteção contra troca de SIM** (anti-roubo): o app guarda a referência do
