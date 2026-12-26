@@ -1,0 +1,2 @@
+- Rapport HTML : partagez le résultat du scan en HTML (en plus de l'image et du PDF).
+- Bouton HTML sur l'écran Sécurité pour exporter le rapport du scan.

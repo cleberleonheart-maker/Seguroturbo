@@ -464,6 +464,12 @@
         <item>Atalhos no ícone (toque longo): Escanear, Limpar RAM e Testar rede.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_41_novidades">
+        <item>Relatório em HTML: compartilhe o resultado do scan em HTML (além de Imagem e PDF).</item>
+        <item>Botão HTML na tela de Segurança para exportar o relatório do scan.</item>
+        <item>Strings de compartilhamento traduzidas (pt/en/es/fr/de/it).</item>
+    </string-array>
+    <string-array name="changelog_1_41_correcoes" />
     <string-array name="changelog_1_40_novidades">
         <item>Kill switch de permissões: botão para abrir e revogar permissões de cada app direto na auditoria.</item>
         <item>Detecção de apps duplicados/clones (mesmo nome ou container paralelo conhecido) no scan de segurança.</item>

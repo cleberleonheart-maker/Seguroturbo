@@ -1,0 +1,2 @@
+- Rapporto HTML: condividi il risultato della scansione in HTML (oltre a Immagine e PDF).
+- Pulsante HTML nella schermata Sicurezza per esportare il rapporto della scansione.

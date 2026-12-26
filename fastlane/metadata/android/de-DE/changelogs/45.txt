@@ -1,0 +1,2 @@
+- HTML-Bericht: Scan-Ergebnis als HTML teilen (neben Bild und PDF).
+- HTML-Schaltfläche auf dem Sicherheitsbildschirm zum Exportieren des Scan-Berichts.

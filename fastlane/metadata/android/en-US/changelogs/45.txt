@@ -1,0 +1,2 @@
+- HTML report: share scan results as HTML (alongside Image and PDF).
+- HTML button on the Security screen to export the scan report.

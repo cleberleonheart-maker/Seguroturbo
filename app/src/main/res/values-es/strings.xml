@@ -464,6 +464,12 @@
         <item>Accesos directos del icono (pulsación larga): Escanear, Liberar RAM y Probar red.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_41_novidades">
+        <item>Informe HTML: comparte el resultado del escaneo en HTML (además de Imagen y PDF).</item>
+        <item>Botón HTML en la pantalla de Seguridad para exportar el informe del escaneo.</item>
+        <item>Cadenas de compartir traducidas (pt/en/es/fr/de/it).</item>
+    </string-array>
+    <string-array name="changelog_1_41_correcoes" />
     <string-array name="changelog_1_40_novidades">
         <item>Kill switch de permisos: botón para abrir y revocar los permisos de cada app desde la auditoría.</item>
         <item>Detección de apps duplicadas/clones (mismo nombre o contenedor paralelo conocido) en el escaneo de seguridad.</item>

@@ -464,6 +464,12 @@
         <item>Raccourcis de l\'icône (appui long) : Analyser, Libérer la RAM et Tester le réseau.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_41_novidades">
+        <item>Rapport HTML : partagez le résultat du scan en HTML (en plus de l'image et du PDF).</item>
+        <item>Bouton HTML sur l'écran Sécurité pour exporter le rapport du scan.</item>
+        <item>Chaînes de partage traduites (pt/en/es/fr/de/it).</item>
+    </string-array>
+    <string-array name="changelog_1_41_correcoes" />
     <string-array name="changelog_1_40_novidades">
         <item>Kill switch des autorisations : bouton pour ouvrir et révoquer les autorisations de chaque app depuis l\'audit.</item>
         <item>Détection d\'apps dupliquées/clones (même nom ou conteneur parallèle connu) dans l\'analyse de sécurité.</item>

@@ -464,6 +464,12 @@
         <item>Icon shortcuts (long press): Scan, Free RAM and Test network.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_41_novidades">
+        <item>HTML report: share scan results as HTML (alongside Image and PDF).</item>
+        <item>HTML button on the Security screen to export the scan report.</item>
+        <item>Share strings translated (pt/en/es/fr/de/it).</item>
+    </string-array>
+    <string-array name="changelog_1_41_correcoes" />
     <string-array name="changelog_1_40_novidades">
         <item>Permission kill switch: button to open and revoke each app\'s permissions right from the audit.</item>
         <item>Duplicate/clone app detection (same name or known parallel container) in the security scan.</item>

@@ -464,6 +464,12 @@
         <item>Icon shortcuts (long press): Scan, Free RAM and Test network.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_41_novidades">
+        <item>Rapporto HTML: condividi il risultato della scansione in HTML (oltre a Immagine e PDF).</item>
+        <item>Pulsante HTML nella schermata Sicurezza per esportare il rapporto della scansione.</item>
+        <item>Stringhe di condivisione tradotte (pt/en/es/fr/de/it).</item>
+    </string-array>
+    <string-array name="changelog_1_41_correcoes" />
     <string-array name="changelog_1_40_novidades">
         <item>Kill switch dei permessi: pulsante per aprire e revocare i permessi di ogni app direttamente dal controllo.</item>
         <item>Rilevamento app duplicate/clone (stesso nome o contenitore parallelo noto) nella scansione di sicurezza.</item>

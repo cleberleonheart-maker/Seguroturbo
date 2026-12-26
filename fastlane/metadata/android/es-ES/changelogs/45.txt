@@ -1,0 +1,2 @@
+- Informe HTML: comparte el resultado del escaneo en HTML (además de Imagen y PDF).
+- Botón HTML en la pantalla de Seguridad para exportar el informe del escaneo.
