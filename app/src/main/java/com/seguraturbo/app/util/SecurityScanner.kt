@@ -113,6 +113,8 @@ object SecurityScanner {
 
         verificarPerfilDispositivo(ctx)?.let { encontradas += it }
 
+        verificarAppsDuplicados(ctx)?.let { encontradas += it }
+
         val appsSensiveis = appsComPermissoesSensiveis(ctx)
         if (appsSensiveis.isNotEmpty()) {
             encontradas += Threat(
@@ -360,6 +362,74 @@ object SecurityScanner {
      * scan, então o alerta aparece uma única vez. No primeiro scan apenas
      * registramos a base, sem alarme.
      */
+    /**
+     * Detecta apps duplicados/clones (mesmo nome exibido com pacotes diferentes)
+     * e containers de app paralelo conhecidos. Limitação: não enumera pacotes de
+     * outros perfis de usuário (work profile) — apenas sinaliza a existência de
+     * outro perfil, quando detectável.
+     */
+    private fun verificarAppsDuplicados(ctx: Context): Threat? {
+        val apps = try {
+            val pm = ctx.packageManager
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            pm.queryIntentActivities(intent, 0)
+                .mapNotNull { it.activityInfo?.applicationInfo }
+                .filter { (it.flags and ApplicationInfo.FLAG_SYSTEM) == 0 }
+                .filter { it.packageName != ctx.packageName }
+                .map { ai ->
+                    val nome = try { ai.loadLabel(pm)?.toString().orEmpty() } catch (e: Exception) { ai.packageName }
+                    AppsDuplicados.AppInfo(pacote = ai.packageName, nome = nome)
+                }
+        } catch (e: Exception) {
+            return null
+        }
+        val temOutroPerfil = temOutroPerfilUsuario(ctx)
+        val r = AppsDuplicados.suspeitos(apps, temOutroPerfil)
+        if (!r.temSuspeita) return null
+
+        val partes = mutableListOf<String>()
+        if (r.grupos.isNotEmpty()) {
+            val exemplos = r.grupos.take(3).joinToString("; ") { g ->
+                g.apps.take(3).joinToString(", ") { it.nome }
+            }
+            partes += "${r.totalDuplicados} app(s) compartilham o mesmo nome ($exemplos)"
+        }
+        if (r.containers.isNotEmpty()) {
+            partes += "container(es) de app paralelo detectado(s): " +
+                r.containers.take(3).joinToString(", ") { it.nome }
+        }
+        if (r.temOutroPerfil) {
+            partes += "há outro perfil de usuário (ex.: trabalho); apps duplicados nele não podem ser listados por limitação do Android"
+        }
+        val desc = partes.joinToString(". ") + ". Confirme se você reconhece todas as cópias."
+
+        return Threat(
+            nome = "Apps duplicados/clones detectados",
+            tipo = "APPS",
+            risco = "BAIXO",
+            descricao = desc,
+            acao = AcaoConfig.APPS,
+            peso = 5
+        )
+    }
+
+    /**
+     * Indica se existe mais de um perfil de usuário no aparelho (ex.: perfil de
+     * trabalho). Usa API pública; em caso de falha retorna false (não acusa).
+     */
+    private fun temOutroPerfilUsuario(ctx: Context): Boolean {
+        return try {
+            val um = ctx.getSystemService(Context.USER_SERVICE) as? android.os.UserManager ?: return false
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                um.userProfiles.size > 1
+            } else {
+                false
+            }
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     private fun verificarAppsNovos(ctx: Context): Threat? {
         val atual = try {
             MonitorAppsNovos.pacotesVisiveis(ctx)

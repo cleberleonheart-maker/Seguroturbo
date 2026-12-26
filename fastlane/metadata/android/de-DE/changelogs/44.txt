@@ -1,0 +1,5 @@
+- Berechtigungs-Kill-Switch: Berechtigungen jeder App direkt in der Prüfung öffnen/entziehen.
+- Erkennung doppelter/klonierter Apps (gleicher Name oder Parallel-Container) im Scan.
+- Spieleleiste: Live-Latenz (Ping) und ↓/↑-Traffic; barrierefreie Beschriftungen.
+- Thermischer Stresstest im Benchmark (Leistungsabfall und Temperatur).
+- Neue Sprachen: Deutsch und Italienisch. F-Droid-Metadaten übersetzt.

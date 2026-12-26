@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.seguraturbo.app.R
 import com.seguraturbo.app.ui.theme.Cores
+import com.seguraturbo.app.util.AcoesSistema
 import com.seguraturbo.app.util.AppComPermissoes
 import com.seguraturbo.app.util.AuditoriaPermissoes
 import com.seguraturbo.app.util.InventarioCsv
@@ -177,6 +178,13 @@ fun PermissoesDialog(onFechar: () -> Unit) {
                                         stringResource(R.string.perm_risco_internet),
                                         color = Cores.TextoCinza,
                                         fontSize = 10.sp
+                                    )
+                                }
+                                TextButton(onClick = { AcoesSistema.abrirPermissoesApp(ctx, app.pacote) }) {
+                                    Text(
+                                        stringResource(R.string.perm_revogar),
+                                        color = Cores.Ciano,
+                                        fontSize = 12.sp
                                     )
                                 }
                             }

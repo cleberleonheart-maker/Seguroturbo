@@ -58,7 +58,7 @@ fun SplashScreen() {
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_security),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.app_name),
                     tint = Cores.Fundo,
                     modifier = Modifier.size(64.dp)
                 )

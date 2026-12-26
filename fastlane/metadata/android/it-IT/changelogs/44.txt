@@ -1,0 +1,5 @@
+- Kill switch dei permessi: apri e revoca i permessi di ogni app dal controllo.
+- Rilevamento app duplicate/clone (stesso nome o contenitore parallelo) nella scansione.
+- Barra di gioco: latenza (ping) live e traffico ↓/↑; pulsanti con etichette accessibili.
+- Test di stress termico nel benchmark (calo di prestazioni e temperatura).
+- Nuove lingue: tedesco e italiano. Metadati F-Droid tradotti.

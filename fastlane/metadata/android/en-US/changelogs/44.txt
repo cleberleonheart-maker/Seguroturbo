@@ -1,0 +1,5 @@
+- Permission kill switch: open and revoke each app's permissions from the audit.
+- Duplicate/clone app detection (same name or known parallel container) in the scan.
+- Game bar: live latency (ping) and ↓/↑ traffic; buttons with accessible labels.
+- Thermal stress test in benchmark (performance drop and temperature).
+- New languages: German and Italian. F-Droid metadata translated.

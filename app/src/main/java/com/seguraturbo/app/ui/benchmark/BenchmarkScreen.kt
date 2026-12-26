@@ -35,6 +35,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.seguraturbo.app.R
 import com.seguraturbo.app.model.BenchmarkResult
 import com.seguraturbo.app.ui.components.BarraProgressoNeon
+import com.seguraturbo.app.util.BenchmarkTermico
 import com.seguraturbo.app.ui.components.BotaoNeon
 import com.seguraturbo.app.ui.components.CartaoFuturista
 import com.seguraturbo.app.ui.components.GraficoLinha
@@ -169,6 +170,8 @@ fun BenchmarkScreen(vm: BenchmarkViewModel = viewModel()) {
 
         item { CartaoToque(vm) }
 
+        item { CartaoTermico(vm) }
+
         item { CartaoBateriaTeste(vm) }
 
         if (vm.pontuacoes.isNotEmpty()) {
@@ -262,6 +265,63 @@ private fun CartaoToque(vm: BenchmarkViewModel) {
             onClick = { vm.mostrarTesteToque = true },
             cor = Cores.Verde,
             modifier = Modifier.fillMaxWidth().height(44.dp)
+        )
+    }
+}
+
+@Composable
+private fun CartaoTermico(vm: BenchmarkViewModel) {
+    val r = vm.resultadoTermico
+    CartaoFuturista {
+        TituloSecao(stringResource(R.string.termico_titulo))
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(R.string.termico_desc),
+            color = Cores.TextoCinza,
+            fontSize = 12.sp
+        )
+        Spacer(Modifier.height(12.dp))
+        BotaoNeon(
+            texto = stringResource(
+                if (vm.testandoTermico) R.string.termico_btn_testando else R.string.termico_btn
+            ),
+            onClick = { vm.testarTermico() },
+            habilitado = !vm.testandoTermico,
+            cor = Cores.Amarelo,
+            modifier = Modifier.fillMaxWidth().height(44.dp)
+        )
+        if (vm.testandoTermico) {
+            Spacer(Modifier.height(10.dp))
+            BarraProgressoNeon(progresso = vm.progressoTermico / 100f, cor = Cores.Amarelo)
+            Spacer(Modifier.height(4.dp))
+            Text("${vm.progressoTermico}%", color = Cores.TextoCinza, fontSize = 11.sp)
+        }
+        r?.let { res ->
+            Spacer(Modifier.height(12.dp))
+            val nivel = when (BenchmarkTermico.classificarQueda(res.quedaPct)) {
+                BenchmarkTermico.Nivel.ESTAVEL -> stringResource(R.string.termico_nivel_estavel)
+                BenchmarkTermico.Nivel.LEVE -> stringResource(R.string.termico_nivel_leve)
+                BenchmarkTermico.Nivel.MODERADO -> stringResource(R.string.termico_nivel_moderado)
+                BenchmarkTermico.Nivel.FORTE -> stringResource(R.string.termico_nivel_forte)
+            }
+            LinhaInfo(stringResource(R.string.termico_queda), "${res.quedaPct}% ($nivel)")
+            LinhaInfo(stringResource(R.string.termico_pico), res.iteracoesMax.toString())
+            LinhaInfo(stringResource(R.string.termico_fim), res.iteracoesMin.toString())
+            res.tempInicioC?.let {
+                LinhaInfo(stringResource(R.string.termico_temp_inicio), String.format(java.util.Locale.getDefault(), "%.1f°C", it))
+            }
+            res.tempMaxC?.let {
+                LinhaInfo(stringResource(R.string.termico_temp_max), String.format(java.util.Locale.getDefault(), "%.1f°C", it))
+            }
+            res.tempFimC?.let {
+                LinhaInfo(stringResource(R.string.termico_temp_fim), String.format(java.util.Locale.getDefault(), "%.1f°C", it))
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(R.string.termico_aviso),
+            color = Cores.TextoCinza,
+            fontSize = 10.sp
         )
     }
 }

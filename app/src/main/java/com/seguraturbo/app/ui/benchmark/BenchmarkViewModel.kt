@@ -11,10 +11,13 @@ import com.seguraturbo.app.model.HistoricoEntrada
 import com.seguraturbo.app.util.BenchmarkEngine
 import com.seguraturbo.app.util.BenchmarkRede
 import com.seguraturbo.app.util.BenchmarkStore
+import com.seguraturbo.app.util.BenchmarkTermico
 import com.seguraturbo.app.util.DeviceInfo
 import com.seguraturbo.app.util.HistoricoStore
 import com.seguraturbo.app.util.TesteToque
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Estado da tela de Benchmark. Coleta informações reais do aparelho e roda um
@@ -35,6 +38,11 @@ class BenchmarkViewModel(app: Application) : AndroidViewModel(app) {
 
     /** true = o diálogo do teste de toque está aberto. */
     var mostrarTesteToque by mutableStateOf(false)
+
+    /** Estado do teste de estresse térmico (throttling). */
+    var testandoTermico by mutableStateOf(false)
+    var progressoTermico by mutableStateOf(0)
+    var resultadoTermico by mutableStateOf<BenchmarkTermico.Resultado?>(null)
 
     init {
         info = DeviceInfo.coletar(getApplication<Application>())
@@ -118,6 +126,54 @@ class BenchmarkViewModel(app: Application) : AndroidViewModel(app) {
             )
         )
         carregarHistorico()
+    }
+
+    /** Roda o teste de estresse térmico (6 janelas de 5s) fora da thread principal. */
+    fun testarTermico() {
+        if (testandoTermico) return
+        viewModelScope.launch {
+            testandoTermico = true
+            progressoTermico = 0
+            resultadoTermico = null
+            val r = withContext(Dispatchers.Default) {
+                val janelas = mutableListOf<BenchmarkTermico.Janela>()
+                val total = 6
+                for (i in 0 until total) {
+                    val iters = BenchmarkTermico.medirJanelaCpu(5000)
+                    val temp = lerTemperaturaBateriaC()
+                    janelas += BenchmarkTermico.Janela(iters, temp)
+                    progressoTermico = ((i + 1) * 100) / total
+                }
+                BenchmarkTermico.analisar(janelas)
+            }
+            resultadoTermico = r
+            testandoTermico = false
+            HistoricoStore.adicionar(
+                getApplication<Application>(),
+                HistoricoEntrada(
+                    tipo = HistoricoEntrada.Tipo.BENCHMARK,
+                    data = System.currentTimeMillis(),
+                    titulo = "Térmico: queda ${r.quedaPct}%",
+                    detalhe = buildString {
+                        append("pico ${r.iteracoesMax} · fim ${r.iteracoesMin}")
+                        r.tempMaxC?.let { append(" · máx ${String.format(java.util.Locale.getDefault(), "%.1f", it)}°C") }
+                    }
+                )
+            )
+            carregarHistorico()
+        }
+    }
+
+    /** Lê a temperatura da bateria (°C) pelo broadcast sticky; null se indisponível. */
+    private fun lerTemperaturaBateriaC(): Float? {
+        return try {
+            val ctx = getApplication<Application>()
+            val intent = ctx.registerReceiver(null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED))
+            val decimos = intent?.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
+            if (decimos == null || decimos == Int.MIN_VALUE) null else decimos / 10f
+        } catch (_: Exception) {
+            null
+        }
     }
 
     fun limparHistorico() {

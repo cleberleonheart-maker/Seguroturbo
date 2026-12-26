@@ -104,10 +104,13 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
       o último scan, o alerta aparece no resultado (risco MÉDIO se já tiver
       permissão sensível concedida, BAIXO caso contrário). Primeiro scan só
       registra a base, sem alarme. Tudo offline, sem permissão extra.
-- [ ] **Detectar apps duplicados/clones**: mesmo pacote em work profile ou
-      launchers paralelos.
-- [ ] **Kill switch de permissões**: atalho direto para a tela de permissões dos
-      apps de maior risco, para revogar em 1 toque.
+- [x] **Detectar apps duplicados/clones** (v1.40): mesmo nome exibido com pacotes
+      diferentes + containers de app paralelo conhecidos; sinaliza existência de
+      outro perfil de usuário (limitação: API pública não enumera pacotes do
+      work profile). `AppsDuplicados.kt` + alerta no `SecurityScanner`.
+- [x] **Kill switch de permissões** (v1.40): botão "Revogar permissões" por app na
+      auditoria, abrindo a tela pública de detalhes do app (Configurações >
+      App > Permissões). `AcoesSistema.abrirPermissoesApp()`.
 - [x] **Tempo estimado restante/carregamento** (v1.38): na aba Saúde da bateria,
       estimativa honesta a partir do contador de carga (`BATTERY_PROPERTY_CHARGE_COUNTER`)
       e da corrente média (`BATTERY_PROPERTY_CURRENT_AVERAGE`) do sistema — o
@@ -118,6 +121,18 @@ Lista de ideias para o SeguroTurbo, agrupadas por tema. É o backlog do que aind
       vez por ciclo de carga ao atingir o limite escolhido na aba Saúde da bateria
       (`LimiteCarga.kt` com a regra pura + testes). Se o sistema matar o processo,
       a avaliação volta no próximo lançamento do app.
+- [x] **Ping ao vivo na barra flutuante** (v1.40): latência TCP (mediana) + tráfego
+      ↓/↑ exibidos na barra do Game Turbo; monitores de rede/FPS que estavam sem
+      ligação na UI foram religados (`ServicoBarraJogo` + `BarraJogo`).
+- [x] **Teste de throttling térmico** (v1.40): carga contínua de CPU em janelas,
+      mede queda de desempenho e temperatura (sensor da bateria). `BenchmarkTermico.kt`.
+- [x] **Mais idiomas** (v1.40): alemão e italiano (values-de/values-it + fastlane
+      de-DE/it-IT). Base copiada do inglês com termos-chave traduzidos.
+- [x] **Auditoria TalkBack** (v1.40, parcial): rótulos acessíveis/contentDescription
+      e alvo >=48dp nos botões da barra flutuante; ícone da splash com descrição.
+      (Demais telas já usavam textos/ícones com rótulo na maior parte; revisão completa segue oportunista.)
+- [x] **Metadata F-Droid traduzida** (v1.40): summary/description em pt-BR, es-ES,
+      fr-FR, de-DE, it-IT em `fdroid/metadata/com.seguraturbo.app/`.
 - [x] **Quick Settings tile** (v1.39): `TileService` para "Escanear" e "Limpar RAM"
       na barra de notificações (`TileEscanear.kt`, `TileLimparRam.kt`), reusando o
       contrato dos atalhos do ícone (extras "tela"/"acao" já consumidos pelas telas).

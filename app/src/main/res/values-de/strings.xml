@@ -1,0 +1,686 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">SeguroTurbo</string>
+    <string name="splash_slogan">Security • Performance • Benchmark</string>
+
+    <!-- Navegação -->
+    <string name="nav_seguranca">Sicherheit</string>
+    <string name="nav_game_turbo">Game Turbo</string>
+    <string name="nav_benchmark">Benchmark</string>
+
+    <!-- Icon shortcuts (long press) -->
+    <string name="atalho_escanear">Scan</string>
+    <string name="atalho_escanear_longo">Scan the device now</string>
+    <string name="atalho_limpar_ram">Free RAM</string>
+    <string name="atalho_limpar_ram_longo">Free memory (clear RAM)</string>
+    <string name="atalho_testar_rede">Test network</string>
+    <string name="atalho_testar_rede_longo">Measure latency and speed</string>
+
+    <!-- Segurança -->
+    <string name="sec_title">Device Security</string>
+    <string name="sec_subtitle">Bedrohungen erkennen und beheben</string>
+    <string name="sec_scan_button">Scan Now</string>
+    <string name="sec_clean_button">Clean Junk</string>
+    <string name="sec_status_scanning">Scanning system…</string>
+    <string name="sec_status_ready">Ready to scan</string>
+    <string name="sec_status_secure">Device secure</string>
+    <string name="sec_status_alerts">%1$d alert(s) found</string>
+    <string name="sec_alerts_title">Security alerts</string>
+    <string name="sec_filtro_todas">All</string>
+    <string name="sec_cat_sistema">System</string>
+    <string name="sec_cat_acessibilidade">Accessibility</string>
+    <string name="sec_cat_configuracao">Einstellungen</string>
+    <string name="sec_cat_privacidade">Privacy</string>
+    <string name="sec_cat_stalkerware">Stalkerware</string>
+    <string name="sec_cat_rede">Network</string>
+    <string name="sec_cat_apps">Apps</string>
+    <string name="sec_cat_tela">Screen</string>
+    <string name="sec_cat_lixo">Junk</string>
+    <string name="sec_clean_title">File cleanup</string>
+    <string name="sec_clean_progress">Cleaning… %1$d%%</string>
+    <string name="sec_no_threats">No issues found. System protected.</string>
+    <string name="sec_score_title">Security score</string>
+    <string name="sec_score_value">%1$d/100</string>
+    <string name="sec_fix">Fix</string>
+    <string name="sec_fix_clean">Clean</string>
+    <string name="sec_share">Share report</string>
+
+    <!-- Permission audit -->
+    <string name="perm_titulo">Berechtigungsprüfung</string>
+    <string name="perm_desc">See which apps can use the camera, microphone, location, SMS, contacts and more.</string>
+    <string name="perm_abrir">View details</string>
+    <string name="perm_resumo">Zusammenfassung nach Berechtigung</string>
+    <string name="perm_apps">Apps mit sensiblem Zugriff</string>
+    <string name="perm_carregando">Berechtigungen werden analysiert...</string>
+    <string name="perm_vazio">Keine sensiblen Berechtigungen bei sichtbaren Apps gefunden.</string>
+    <string name="perm_fechar">Schließen</string>
+    <string name="perm_contagem">%1$d Apps</string>
+    <string name="perm_exportar">CSV exportieren</string>
+    <string name="perm_exportar_texto">Berechtigungsinventar teilen</string>
+    <string name="perm_risco_resumo">Risikoprofil (Internet + sensible Daten)</string>
+    <string name="perm_risco_alto">High risk</string>
+    <string name="perm_risco_medio">Medium risk</string>
+    <string name="perm_risco_baixo">Low risk</string>
+    <string name="perm_risco_internet">Hat auch Internetzugang</string>
+    <string name="perm_risco_perfis">Risk profiles: %1$d high · %2$d medium · %3$d low</string>
+    <string name="perm_revogar">Berechtigungen verwalten</string>
+    <string name="perm_aviso">Aus Datenschutzgründen zeigt Android nur sichtbare Apps (Android-11+-Regel). Prüfe Unbekanntes in den Systemeinstellungen.</string>
+    <string name="perm_camera">Camera</string>
+    <string name="perm_microfone">Microphone</string>
+    <string name="perm_localizacao">Location</string>
+    <string name="perm_sms">SMS</string>
+
+    <!-- Leaked password checker -->
+    <string name="senhas_titulo">Leaked password checker (offline)</string>
+    <string name="senhas_cartao_desc">Fully offline check. Compares the SHA-1 hash locally.</string>
+    <string name="senhas_cartao_toque">Tap to check</string>
+    <string name="senhas_desc">Everything stays local. The password never leaves the device. Uses SHA-1 + k-anonymity (only the prefix would be queried in the dictionary).</string>
+    <string name="senhas_campo">Password</string>
+    <string name="senhas_verificar">Check</string>
+    <string name="senhas_fechar">Close</string>
+    <string name="senhas_resultado_vazada">⚠ This password appears in leaked password lists (%1$d compromised passwords in the same group). Change it now.</string>
+    <string name="senhas_resultado_segura">✓ We didn\'t find this password in the local dictionary. Still use a long, unique password.</string>
+    <string name="perm_contatos">Contacts</string>
+    <string name="perm_chamadas">Calls</string>
+    <string name="perm_telefone">Phone</string>
+    <string name="perm_sensores">Sensors</string>
+    <string name="perm_calendario">Calendar</string>
+
+    <!-- RAM cleanup -->
+    <string name="ram_titulo">RAM cleanup</string>
+    <string name="ram_desc">Close background apps to free up memory.</string>
+    <string name="ram_livre">%1$d MB free of %2$d MB</string>
+    <string name="ram_uso">In use: %1$d%%</string>
+    <string name="ram_abrir">Clean RAM</string>
+    <string name="ram_selecione">Choose the apps to close:</string>
+    <string name="ram_liberar">Close (%1$d)</string>
+    <string name="ram_fechar">Close</string>
+    <string name="ram_carregando">Loading apps…</string>
+    <string name="ram_vazio">No app available to close.</string>
+    <string name="ram_aviso">Android may reopen apps when needed and won\'t close apps with a foreground service. The memory gain is temporary.</string>
+
+    <!-- Network test -->
+    <string name="rede_titulo">Netzwerktest</string>
+    <string name="rede_desc">Misst Latenz und Download-Geschwindigkeit mit einem kleinen öffentlichen Test (Cloudflare). Keine personenbezogenen Daten werden gesendet.</string>
+    <string name="rede_btn">Netzwerk testen</string>
+    <string name="rede_btn_testando">Test läuft…</string>
+    <string name="rede_latencia">Latenz</string>
+    <string name="rede_latencia_valor">%1$d ms</string>
+    <string name="rede_download">Download</string>
+    <string name="rede_download_valor">%1$.2f Mbps</string>
+    <string name="rede_upload">Upload</string>
+    <string name="rede_upload_valor">%1$.2f Mbps</string>
+    <string name="rede_falhou">Netzwerktest fehlgeschlagen. Verbindung prüfen.</string>
+    <string name="rede_aviso">Kurzer Test (~1 MB). Verbraucht etwas mobiles Datenvolumen.</string>
+
+    <!-- Screen/touch test -->
+    <string name="toque_titulo">Touch-/Bildschirmtest</string>
+    <string name="toque_desc">Miss, wie schnell der Bildschirm Berührungen registriert (Tipps/Sekunde) und wie viele Finger gleichzeitig (Multitouch).</string>
+    <string name="toque_abrir">Touch-Test öffnen</string>
+    <string name="toque_instrucao">Tap as fast as you can in the area below for %1$d s.</string>
+    <string name="toque_iniciar">Start</string>
+    <string name="toque_toque_aqui">Tap here!</string>
+    <string name="toque_contando">Tap now! (%1$d s)</string>
+    <string name="toque_toques_parcial">%1$d taps</string>
+    <string name="toque_toques">%1$d taps in %2$d s</string>
+    <string name="toque_por_segundo">Taps per second</string>
+    <string name="toque_resposta">Average response</string>
+    <string name="toque_resposta_valor">%1$.0f ms</string>
+    <string name="toque_multitouch">Multitouch (fingers)</string>
+    <string name="toque_refazer">Retry</string>
+    <string name="toque_fechar">Close</string>
+
+    <!-- Game Turbo -->
+    <string name="gt_title">Game Turbo</string>
+    <string name="gt_auto_limpar_ram">Auto-clear RAM when enabling Game Mode</string>
+    <string name="gt_sessao_foco">Focus session (Pomodoro)</string>
+    <string name="gt_sessao_foco_desc">25 minutes with Do Not Disturb enabled</string>
+    <string name="gt_sessao_foco_iniciar">Start</string>
+    <string name="gt_sessao_foco_encerrar">Stop</string>
+    <string name="gt_game_mode_on">Game Mode ON</string>
+    <string name="gt_game_mode_off">Game Mode off</string>
+    <string name="gt_mode_desc">System resources prioritized for games</string>
+    <string name="gt_optimize">Optimize Games</string>
+    <string name="gt_optimizing">Optimizing… %1$d%%</string>
+    <string name="gt_optimized">OPTIMIZED</string>
+    <string name="gt_games_title">Installed games</string>
+    <string name="gt_no_games">No games detected on the device</string>
+    <string name="gt_battery_title">Battery optimization</string>
+    <string name="gt_battery_ok">Exempt from battery optimization</string>
+    <string name="gt_battery_warn">Battery optimization active</string>
+    <string name="gt_battery_desc">Without the system limit, games run faster.</string>
+    <string name="gt_battery_btn">Adjust</string>
+    <string name="gt_dnd_title">Automatic Do Not Disturb</string>
+    <string name="gt_dnd_desc">Silences notifications while Game Mode is on</string>
+    <string name="gt_dnd_need_access">Grant Do Not Disturb access in settings</string>
+
+    <!-- Performance profiles -->
+    <string name="gt_perfil_titulo">Performance profile</string>
+    <string name="gt_perfil_economia">Battery saver</string>
+    <string name="gt_perfil_equilibrado">Balanced</string>
+    <string name="gt_perfil_turbo">Turbo</string>
+    <string name="gt_perfil_economia_desc">Lower app interference: Do Not Disturb stays off and the system manages performance.</string>
+    <string name="gt_perfil_equilibrado_desc">Default — balance between performance and battery use.</string>
+    <string name="gt_perfil_turbo_desc">Maximum performance: turns on Do Not Disturb automatically with Game Mode.</string>
+
+    <!-- Thermal monitor -->
+    <string name="gt_termico_titulo">Thermal monitor</string>
+    <string name="gt_termico_valor">%1$.1f °C</string>
+    <string name="gt_termico_normal">Normal</string>
+    <string name="gt_termico_morno">Warm</string>
+    <string name="gt_termico_aquecido">Hot</string>
+    <string name="gt_termico_indisponivel">Unavailable</string>
+    <string name="gt_termico_desc">Battery temperature. Above 42 °C performance may drop.</string>
+
+    <!-- Benchmark -->
+    <string name="bm_title">Performance Benchmark</string>
+    <string name="bm_start">Start Test</string>
+    <string name="bm_testing">Test läuft…</string>
+    <string name="bm_testing_progress">Testing… %1$d%%</string>
+    <string name="bm_total_score">TOTAL SCORE</string>
+    <string name="bm_results">Detailed results</string>
+    <string name="bm_cpu">CPU</string>
+    <string name="bm_gpu">GPU</string>
+    <string name="bm_mem">MEM (RAM)</string>
+    <string name="bm_ux">UX (Storage)</string>
+    <string name="bm_device_info">Device information</string>
+    <string name="bm_loading">Loading…</string>
+    <string name="bm_model">Model</string>
+    <string name="bm_chipset">Chipset</string>
+    <string name="bm_cores">CPU cores</string>
+    <string name="bm_ram">RAM memory</string>
+    <string name="bm_ram_value">%1$d MB (%2$d MB free)</string>
+    <string name="bm_storage">Storage</string>
+    <string name="bm_storage_value">%1$.1f GB free of %2$.1f GB</string>
+    <string name="bm_system">System</string>
+    <string name="bm_hw_title">Hardware measurements</string>
+    <string name="bm_gpu_fps">GPU (OpenGL)</string>
+    <string name="bm_gpu_fps_value">%1$d FPS</string>
+    <string name="bm_storage_speed">Storage</string>
+    <string name="bm_storage_speed_value">%1$.0f MB/s</string>
+    <string name="bm_share">Share result</string>
+    <string name="bm_share_chart">Share chart</string>
+    <string name="bm_history_chart">Score evolution</string>
+    <string name="bm_compare_title">Comparison</string>
+    <string name="bm_compare_avg">Device average</string>
+    <string name="bm_compare_best">Best score</string>
+    <string name="bm_compare_rank">Your score now</string>
+    <string name="bm_compare_rank_value">%1$d of %2$d runs</string>
+    <string name="bm_compare_points">%1$d points</string>
+
+    <!-- Configurações -->
+    <string name="cfg_title">Einstellungen</string>
+    <string name="cfg_perfil_uso">Usage profile</string>
+    <string name="cfg_perfil_uso_desc">Applies several settings at once, matching how you use your device</string>
+    <string name="cfg_perfil_padrao">Default</string>
+    <string name="cfg_perfil_gamer">Gamer</string>
+    <string name="cfg_perfil_casual">Casual</string>
+    <string name="cfg_perfil_bateria">Akku</string>
+    <string name="cfg_perfil_seguranca_maxima">Maximum security</string>
+    <string name="cfg_perfil_aplicado">Profile "%1$s" applied</string>
+    <string name="cfg_dark">Theme</string>
+    <string name="cfg_dark_desc">Follow the system or choose the light, dark, AMOLED, or HyperGlass theme</string>
+    <string name="cfg_tema_sistema">System</string>
+    <string name="cfg_tema_claro">Light</string>
+    <string name="cfg_tema_escuro">Dark</string>
+    <string name="cfg_tema_amoled">AMOLED</string>
+    <string name="cfg_tema_hyperglass">HyperGlass</string>
+    <string name="cfg_font">Font size</string>
+    <string name="cfg_font_desc">Adjusts the size of all texts</string>
+    <string name="cfg_material_you">Material You (dynamic colors)</string>
+    <string name="cfg_material_you_desc">Uses your wallpaper colors (Android 12+); replaces the neon theme when active</string>
+    <string name="cfg_material_you_indisponivel">Requires Android 12+</string>
+    <string name="cfg_relatorio">Full report</string>
+    <string name="cfg_relatorio_desc">Creates an offline ZIP with permission inventory, history, cleanups and metrics</string>
+    <string name="cfg_relatorio_exportar">Export report (ZIP)</string>
+    <string name="cfg_dnd">Scheduled Do Not Disturb</string>
+    <string name="cfg_dnd_desc">Turns on Do Not Disturb during a daily period (requires DND access)</string>
+    <string name="cfg_dnd_inicio">Start %1$s</string>
+    <string name="cfg_dnd_fim">End %1$s</string>
+    <string name="relatorio_ok">Report exported</string>
+    <string name="relatorio_erro">Error creating report</string>
+    <string name="cfg_font_small">Small</string>
+    <string name="cfg_font_normal">Normal</string>
+    <string name="cfg_font_large">Large</string>
+    <string name="cfg_lembrete">Scan reminder</string>
+    <string name="cfg_lembrete_desc">Notifies every 7 days to scan the device</string>
+    <string name="cfg_upd_auto">Check for updates automatically</string>
+    <string name="cfg_upd_auto_desc">Once a day, checks in the background for a new version</string>
+    <string name="cfg_backup">Backup and restore</string>
+    <string name="cfg_backup_desc">Save or restore your settings and history to a file</string>
+    <string name="cfg_backup_exportar">Save backup</string>
+    <string name="cfg_backup_importar">Restore</string>
+    <string name="backup_ok">Backup saved successfully</string>
+    <string name="backup_restaurado">Backup restored</string>
+    <string name="backup_erro">Could not use that file</string>
+    <string name="notif_canal_atualizacao">Updates</string>
+    <string name="notif_canal_atualizacao_desc">Notifications about new SeguroTurbo versions</string>
+    <string name="notif_canal_lembrete">Reminders</string>
+    <string name="notif_canal_lembrete_desc">Security check reminders</string>
+
+    <!-- Notificação / Widget -->
+    <string name="notif_titulo">Time to check your device</string>
+    <string name="notif_texto">Open SeguroTurbo and run a new security scan.</string>
+    <string name="widget_acao">Tap to open</string>
+    <string name="widget_sem_dados">No data</string>
+    <string name="widget_limpar_ram">Clear RAM</string>
+    <string name="widget_limpar_ram_ok">RAM cleared</string>
+
+    <!-- Componentes / Histórico -->
+    <string name="hist_title">History</string>
+    <string name="hist_empty">No records yet</string>
+    <string name="hist_clear">Clear</string>
+    <string name="hist_csv">CSV</string>
+    <string name="hist_export">SeguroTurbo history (CSV)</string>
+
+    <!-- Compartilhar -->
+    <string name="share_image">Image</string>
+    <string name="share_pdf">PDF</string>
+
+    <!-- Detalhes do alerta -->
+    <string name="sec_detail_what">What it means</string>
+    <string name="sec_detail_fix">How to fix</string>
+    <string name="sec_detail_close">Close</string>
+    <string name="sec_threat_open">Tap to see details</string>
+    <string name="sec_detail_seguranca">Enable a screen lock (PIN, password or biometrics) in Settings › Security.</string>
+    <string name="sec_detail_fontes">Turn off "Install unknown apps" for apps that don\'t need it, in Settings › Apps › Special access.</string>
+    <string name="sec_detail_acesso">Review the active accessibility services and disable the ones you don\'t recognize, in Settings › Accessibility.</string>
+    <string name="sec_detail_dev">Turn off Developer options when not in use, in Settings › System.</string>
+    <string name="sec_detail_cache">Tap "Clean" to free the accumulated temporary files.</string>
+    <string name="sec_detail_bateria">Exempt SeguroTurbo from battery optimization to receive the reminder on time.</string>
+    <string name="sec_detail_atualizacao">Look for system updates in Settings › About phone › Software update.</string>
+    <string name="sec_detail_nenhuma">Keep the system updated and review your apps\' permissions regularly.</string>
+    <string name="sec_detail_rede">Open Wi‑Fi settings, forget the open network and prefer password-protected ones. On public networks, use a VPN and enable Private DNS.</string>
+    <string name="sec_detail_tela">Open display settings and shorten the screen timeout (30 seconds or less is ideal).</string>
+    <string name="sec_detail_apps">Open the app details and, if you don\'t recognize it, tap Uninstall. If someone is spying on you, seek help.</string>
+
+    <!-- Conteúdo dos relatórios -->
+    <string name="rep_sec_title">Device security</string>
+    <string name="rep_sec_subtitle">Report generated by SeguroTurbo</string>
+    <string name="rep_bm_title">Performance benchmark</string>
+    <string name="rep_bm_subtitle">Total score</string>
+    <string name="rep_alertas">Alerts found</string>
+    <string name="rep_situacao">Status</string>
+    <string name="rep_tudo_certo">All good</string>
+    <string name="rep_aparelho">Device</string>
+    <string name="rep_chipset">Chipset</string>
+    <string name="rep_total">Total</string>
+    <string name="rep_armazenamento">Storage</string>
+
+    <!-- Geral -->
+    <string name="btn_ok">OK</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_subtitulo">Security • Performance • Benchmark</string>
+    <string name="onboarding_seg">Real device scan (root, screen lock, security patch, Play Protect) with a 0–100 score and a fix button.</string>
+    <string name="onboarding_gt">Game Mode, list of installed games, battery optimization and automatic Do Not Disturb.</string>
+    <string name="onboarding_bm">Measures CPU, GPU (OpenGL) and storage, with a score history chart and sharing as image or PDF.</string>
+    <string name="onboarding_perm_titulo">Permissions (only when you use them)</string>
+    <string name="onboarding_perm_desc">Notifications for the scan reminder, install apps for updates and Do Not Disturb in Game Mode. Nothing is used without your tap.</string>
+    <string name="onboarding_comecar">Los geht’s</string>
+
+    <!-- Atualizações -->
+    <string name="upd_titulo">New version available</string>
+    <string name="upd_disponivel">Version %1$s available</string>
+    <string name="upd_versao_atual">Installed version: %1$s</string>
+    <string name="upd_depois">Later</string>
+    <string name="upd_verificar">Updates</string>
+    <string name="upd_verificar_btn">Check</string>
+    <string name="upd_verificando">Checking…</string>
+    <string name="upd_atualizado">You\'re on the latest version</string>
+    <string name="upd_instalar">Download and install</string>
+    <string name="upd_abrir_navegador">Open in browser</string>
+    <string name="upd_baixando">Downloading… %1$d%%</string>
+    <string name="upd_baixando_indeterminado">Downloading…</string>
+    <string name="upd_permitir">Allow SeguroTurbo to install apps to continue</string>
+    <string name="upd_erro_verificar">Could not check for updates. Check your connection and try again.</string>
+    <string name="upd_erro_download">Couldn\'t download the update</string>
+    <string name="upd_erro_assinatura">The downloaded file is invalid (signature mismatch)</string>
+    <string name="upd_erro_instalar">Could not open the installer. Download it from the release page.</string>
+    <string name="cfg_assinatura">App signature (SHA‑256)</string>
+    <string name="cfg_assinatura_desc">Checks whether the APK is authentic (same certificate across versions)</string>
+
+    <!-- Game Turbo floating bar -->
+    <string name="barra_titulo">Floating in-game bar</string>
+    <string name="barra_desc">Shows clock, battery and RAM with quick shortcuts for screenshot, recording, Do Not Disturb, Wi‑Fi, brightness, timer and settings over the game. Requires the “display over other apps” permission.</string>
+    <string name="barra_mostrar">Show bar</string>
+    <string name="barra_ocultar">Hide bar</string>
+    <string name="barra_precisa_acesso">Grant “display over other apps” to use the floating bar</string>
+    <string name="barra_captura_ok">Screenshot saved to Pictures/GameTurbo</string>
+    <string name="barra_captura_erro">Could not capture the screen</string>
+    <string name="barra_captura_negada">Screen capture not authorized</string>
+    <string name="barra_gravando">Recording the game screen</string>
+    <string name="barra_gravacao_ok">Recording saved to Pictures/GameTurbo</string>
+    <string name="barra_gravacao_erro">Could not record the screen</string>
+    <string name="notif_barra_titulo">Game Turbo bar active</string>
+    <string name="notif_barra_texto">The floating bar is over the game</string>
+    <string name="notif_barra_canal">Game bar</string>
+    <string name="notif_barra_canal_desc">Keeps the Game Turbo floating bar active over the game</string>
+
+    <!-- Changelog / What's new -->
+    <string name="nov_title">What\'s new</string>
+    <string name="nov_titulo">What\'s new in version %1$s</string>
+    <string name="nov_novidades">New</string>
+    <string name="nov_correcoes">Fixes</string>
+    <string name="nov_fechar">Got it</string>
+    <string name="cfg_novidades">What\'s new</string>
+    <string name="cfg_novidades_desc">See what changed in the recent versions</string>
+
+    <string-array name="changelog_1_27_1_novidades" />
+    <string-array name="changelog_1_27_1_correcoes">
+        <item>Touch test response unit now follows the device language.</item>
+        <item>Removed unused strings, slightly shrinking the APK.</item>
+    </string-array>
+    <string-array name="changelog_1_27_2_novidades" />
+    <string-array name="changelog_1_27_2_correcoes">
+        <item>Gradle Wrapper com distributionSha256Sum para maior segurança.</item>
+        <item>Pequenos ajustes para preparação do F-Droid.</item>
+    </string-array>
+
+    <string-array name="changelog_1_27_novidades">
+        <item>Instrumented tests (Compose UI) for the main flows, running on device/emulator.</item>
+    </string-array>
+    <string-array name="changelog_1_27_correcoes" />
+    <string-array name="changelog_1_26_novidades">
+        <item>Screen/touch test: measures touch response, taps per second and multitouch.</item>
+    </string-array>
+    <string-array name="changelog_1_26_correcoes" />
+    <string-array name="changelog_1_25_novidades">
+        <item>Network test in the Benchmark: measures your connection\'s latency and download speed.</item>
+    </string-array>
+    <string-array name="changelog_1_25_correcoes" />
+    <string-array name="changelog_1_24_novidades">
+        <item>RAM cleanup: choose which apps to close (background processes) to free up memory, with a RAM usage indicator.</item>
+    </string-array>
+    <string-array name="changelog_1_24_correcoes" />
+    <string-array name="changelog_1_23_novidades">
+        <item>Expanded integrity detection: root, SELinux status (Enforcing/Permissive) and signs of an unlocked bootloader, with an explanation for each case.</item>
+    </string-array>
+    <string-array name="changelog_1_23_correcoes" />
+    <string-array name="changelog_1_22_novidades">
+        <item>Permission audit: see which apps have access to the camera, microphone, location, SMS, contacts and more.</item>
+    </string-array>
+    <string-array name="changelog_1_22_correcoes" />
+    <string-array name="changelog_1_21_novidades" />
+    <string-array name="changelog_1_21_correcoes">
+        <item>Fixed the “couldn\'t download the update” error — the download now runs off the main thread.</item>
+    </string-array>
+    <string-array name="changelog_1_20_novidades">
+        <item>Floating in-game bar: clock, battery and RAM with shortcuts for screenshot, recording, Do Not Disturb, Wi‑Fi, brightness and timer.</item>
+        <item>The bar appears automatically when you open a game from Game Turbo.</item>
+    </string-array>
+    <string-array name="changelog_1_20_correcoes" />
+    <string-array name="changelog_1_19_novidades">
+        <item>Share the benchmark score evolution chart as an image.</item>
+    </string-array>
+    <string-array name="changelog_1_19_correcoes" />
+    <string-array name="changelog_1_18_novidades">
+        <item>A What\'s new screen: a list of what was added and fixed in each version.</item>
+    </string-array>
+    <string-array name="changelog_1_18_correcoes">
+        <item>Fixed the “couldn\'t download the update” error on some devices.</item>
+        <item>If the direct download fails, the app opens the release page in the browser.</item>
+    </string-array>
+    <string-array name="changelog_1_17_novidades">
+        <item>French language support (the app now speaks Portuguese, English, Spanish and French).</item>
+    </string-array>
+    <string-array name="changelog_1_17_correcoes" />
+    <string-array name="changelog_1_16_novidades">
+        <item>Backup and restore of your preferences and history to a file.</item>
+        <item>Automatic check for new versions once a day in the background.</item>
+    </string-array>
+    <string-array name="changelog_1_16_correcoes" />
+
+    <string name="trava_titulo">Lock screen when opening a game</string>
+    <string name="trava_desc">Pins the game to the screen (screen pinning). To exit, touch and hold Back + Recents</string>
+    <string name="trava_sistema_desativado">Screen pinning is disabled in system settings. Enable it to use this option.</string>
+    <string-array name="changelog_1_28_novidades">
+        <item>Screen pinning: pin the game to the screen when you open it, avoiding accidental taps; to exit, touch and hold Back + Recents.</item>
+    </string-array>
+    <string-array name="changelog_1_28_correcoes" />
+    <string name="som_titulo">Mute only media in game</string>
+    <string name="som_desc">Lowers music and video volume (media stream) in Game Mode; ringtones, alarms and calls stay audible</string>
+    <string-array name="changelog_1_29_novidades">
+        <item>Mute only media: in Game Turbo, lowers music and video volume during Game Mode, without affecting calls, alarms and notifications.</item>
+    </string-array>
+    <string-array name="changelog_1_29_correcoes" />
+    <string-array name="changelog_1_30_novidades">
+        <item>Usage profiles: Default, Gamer, Casual, Battery and Maximum security presets that apply several settings at once. All local, no account or cloud.</item>
+    </string-array>
+    <string-array name="changelog_1_30_correcoes" />
+    <string-array name="changelog_1_31_novidades">
+        <item>Stalkerware detector: the scan now looks for known surveillance apps and unusual permission combinations (SMS + location + contacts/microphone), with a button to open app details and uninstall. All on-device, no data sent out.</item>
+    </string-array>
+    <string-array name="changelog_1_31_correcoes" />
+    <string-array name="changelog_1_32_novidades">
+        <item>Exportable inventory: in the permission audit, a button generates a CSV with every visible app and the sensitive permissions each one holds. All on-device, no data sent out.</item>
+    </string-array>
+    <string-array name="changelog_1_32_correcoes" />
+    <string-array name="changelog_1_34_novidades">
+        <item>Per-app risk profile: the permission audit classifies each app as high, medium or low risk by combining internet access and sensitive permissions.</item>
+        <item>AMOLED theme: a dark mode with pure black to save battery on OLED screens.</item>
+        <item>Alert filtering by category on the Security screen, with a count per type.</item>
+        <item>Read-only detection of managed device and work profile.</item>
+        <item>Icon shortcuts (long press): Scan, Free RAM and Test network.</item>
+    </string-array>
+    <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_40_novidades">
+        <item>Berechtigungs-Kill-Switch: Schaltfläche zum Öffnen und Entziehen der Berechtigungen jeder App direkt in der Prüfung.</item>
+        <item>Erkennung doppelter/klonierter Apps (gleicher Name oder bekannter Parallel-Container) im Sicherheitsscan.</item>
+        <item>Spieleleiste: Live-Latenz (Ping) und Netzwerkverkehr (↓/↑) wiederhergestellt/angezeigt; Schaltflächen mit barrierefreien Beschriftungen.</item>
+        <item>Thermischer Stresstest im Benchmark: misst Leistungsabfall und Temperatur unter dauerhafter Last.</item>
+        <item>Neue Sprachen: Deutsch und Italienisch. F-Droid-Metadaten übersetzt (pt/es/fr/de/it).</item>
+    </string-array>
+    <string-array name="changelog_1_40_correcoes" />
+    <string-array name="changelog_1_39_novidades">
+        <item>Quick Settings tiles: scan and clear RAM from the notification shade, without opening the app first.</item>
+        <item>Charge limit alert: choose 80% or 90% in the battery health tab and get a one-time-per-cycle notice when the charge reaches the limit.</item>
+    </string-array>
+    <string-array name="changelog_1_39_correcoes" />
+    <string-array name="changelog_1_38_novidades">
+        <item>SIM swap protection (anti-theft): the chip reference stays only on the device and the app warns you — with a notification and a scan alert — when the chip is swapped.</item>
+        <item>Permission usage audit (AppOps): what the system allows right now for camera, microphone, location and SMS, including uses blocked or ignored at the moment.</item>
+        <item>Secure Wi‑Fi checker: classifies the encryption of the current network, the saved ones and the nearby ones, and warns about open networks and WEP.</item>
+        <item>Battery health tab: current state, health reported by the system, temperature, heat peak history and conservation tips.</item>
+        <item>Estimated battery time: how long until the charge runs out (or completes), from system data — no invented numbers.</item>
+        <item>Upload in the network test: the Benchmark network test now measures latency, download and upload.</item>
+        <item>New app monitor: each scan records the installed apps and warns when something is installed since the last scan.</item>
+    </string-array>
+    <string-array name="changelog_1_38_correcoes" />
+    <string-array name="changelog_1_37_novidades">
+        <item>Offline leaked password checker: it now ships with a local dictionary of breached passwords and shows up on the Security screen. The password never leaves the device.</item>
+        <item>Automatic battery mode that restores everything as it was: when the battery mode ends, every setting goes back to its original value — including the changes you made afterwards.</item>
+        <item>Reports (PDF, image and CSV) are generated in the background: the UI no longer freezes when you share.</item>
+        <item>Fixed device classification: the performance range now follows the benchmark’s real scale (before, every device landed in “Top”).</item>
+    </string-array>
+    <string-array name="changelog_1_37_correcoes">
+        <item>The security scan only warns about permissions that are actually granted — apps that merely ask for access are no longer flagged as a risk.</item>
+        <item>The scan is much faster now: the artificial delays were removed and the whole check runs off the main thread.</item>
+        <item>Preferences are kept in an in-memory cache: screens open without hitting the disk on every read.</item>
+        <item>RAM cleanup from the widget and the Game Turbo bar screenshot no longer freeze the interface.</item>
+        <item>When sharing a report, the app now tells you if it couldn’t generate or open the share sheet instead of failing silently.</item>
+        <item>Backup: files larger than 2 MB are refused instead of overloading the device.</item>
+        <item>Importing a backup with a corrupted history no longer wipes the remaining entries.</item>
+        <item>The scheduled Do Not Disturb time picker now uses the same dialog as the rest of the app.</item>
+        <item>Leaked password checker and reminder channel texts translated into all four languages.</item>
+    </string-array>
+    <string-array name="changelog_1_36_1_novidades" />
+    <string-array name="changelog_1_36_1_correcoes">
+        <item>The update check now reports when it cannot reach the server instead of saying you are already up to date.</item>
+        <item>Added a fallback check that does not use the GitHub API, avoiding rate limits.</item>
+    </string-array>
+    <string-array name="changelog_1_36_novidades">
+        <item>RAM cleanup history with a counter and log of recent cleanups.</item>
+        <item>Game Turbo session metrics: total time, sessions and cleanups.</item>
+        <item>Automatic Economy mode when the battery gets low (20% or less).</item>
+        <item>Full report as ZIP (inventory, history, cleanups, metrics and device info).</item>
+        <item>Scheduled Do Not Disturb at set times.</item>
+        <item>Material You: dynamic wallpaper colors (Android 12+).</item>
+        <item>Per-game shortcuts on the icon (long press) that open with the saved profile.</item>
+        <item>The accessibility scanner now shows the names of active services.</item>
+    </string-array>
+    <string-array name="changelog_1_36_correcoes" />
+    <string-array name="changelog_1_35_novidades">
+        <item>Widget with a one-tap RAM clear button.</item>
+        <item>Game Turbo: automatic RAM cleanup when enabling Game Mode.</item>
+        <item>Focus session (Pomodoro): 25 minutes with Do Not Disturb enabled.</item>
+        <item>Local Play Integrity assessment on the Security screen.</item>
+        <item>Alert when the security patch is nearing expiry or expired.</item>
+        <item>Preferences, history and benchmark migrated to DataStore, more robust.</item>
+        <item>Expanded Baseline Profile for the main screens (faster startup).</item>
+    </string-array>
+    <string-array name="changelog_1_35_correcoes" />
+    <string name="sec_play_integrity_titulo">Integrity (Play Integrity)</string>
+    <string name="sec_play_integrity_desc">Local assessment based on root, bootloader and SELinux. Full verification is done by Google Play.</string>
+    <string name="sec_play_integrity_ok">No strong signs of compromise</string>
+    <string name="sec_play_integrity_alerta">Signs that may affect device integrity</string>
+
+    <!-- Navigation (new tab) -->
+    <string name="nav_bateria">Akku</string>
+
+    <!-- SIM swap protection -->
+    <string name="sim_titulo">SIM swap protection</string>
+    <string name="sim_desc">Warns when the device SIM is swapped — a classic theft signal. The SIM reference stays only on the device.</string>
+    <string name="sim_ativa">Protection on</string>
+    <string name="sim_inativa">Protection off</string>
+    <string name="sim_sem_permissao">Grant the phone permission to read the chip identifier (ICCID). Without it, detection cannot work.</string>
+    <string name="sim_ultima_verificacao">Last check: %1$s</string>
+    <string name="sim_troca_detectada">SIM swap detected!</string>
+    <string name="sim_troca_desc">The SIM in this device changed since the last check (%1$s). If it wasn\'t you, treat the device as compromised: notify your bank and contacts and review the accounts connected to it.</string>
+    <string name="sim_troca_visto">Got it, it was me</string>
+    <string name="sim_sem_data">no date</string>
+    <string name="sec_cat_sim">SIM</string>
+    <string name="notif_canal_sim">SIM swap</string>
+    <string name="notif_canal_sim_desc">Alerts about device SIM swaps</string>
+    <string name="notif_troca_sim_titulo">SIM swap detected</string>
+    <string name="notif_troca_sim_texto">The device SIM changed. Open SeguroTurbo to see the details.</string>
+    <string name="notif_canal_carga">Charge limit</string>
+    <string name="notif_canal_carga_desc">Alerts when the battery reaches the chosen limit</string>
+    <string name="notif_limite_titulo">Charge limit reached</string>
+    <string name="notif_limite_texto">The battery is at %1$d%%. Good time to unplug and preserve battery health.</string>
+
+    <!-- Permission usage audit (AppOps) -->
+    <string name="uso_titulo">Permission usage (AppOps)</string>
+    <string name="uso_desc">Shows what the system allows right now: which apps can use camera, microphone, location and more — including when usage is blocked or ignored.</string>
+    <string name="uso_abrir">View audit</string>
+    <string name="uso_carregando">Analyzing AppOps…</string>
+    <string name="uso_vazio">No apps with sensitive permission usage allowed or blocked.</string>
+    <string name="uso_resumo">Summary by permission</string>
+    <string name="uso_apps">Apps</string>
+    <string name="uso_liberado">Allowed</string>
+    <string name="uso_bloqueado">Blocked</string>
+    <string name="uso_ignorado">Ignored</string>
+    <string name="uso_padrao">Follows the permission</string>
+    <string name="uso_liberados">%1$d allowed</string>
+    <string name="uso_bloqueados">%1$d blocked</string>
+    <string name="uso_aviso">Based on the system AppOps (the real enforcement layer). Android 11+ only shows visible apps.</string>
+
+    <!-- Battery health -->
+    <string name="bat_estado_titulo">Current state</string>
+    <string name="bat_indisponivel">No battery data</string>
+    <string name="bat_indisponivel_valor">—</string>
+    <string name="bat_nivel_valor">%1$d%%</string>
+    <string name="bat_carregando">Lädt</string>
+    <string name="bat_descarregando">Entlädt</string>
+    <string name="bat_cheio">Charged</string>
+    <string name="bat_status_desconhecido">Unknown status</string>
+    <string name="bat_saude_titulo">Health and hardware</string>
+    <string name="bat_saude">Gesundheit</string>
+    <string name="bat_saude_boa">Good</string>
+    <string name="bat_saude_superaquecimento">Overheating</string>
+    <string name="bat_saude_morta">Dead</string>
+    <string name="bat_saude_sobretensao">Overvoltage</string>
+    <string name="bat_saude_falha">Unspecified failure</string>
+    <string name="bat_saude_fria">Cold</string>
+    <string name="bat_saude_desconhecida">Not reported</string>
+    <string name="bat_temperatura">Temperatur</string>
+    <string name="bat_temperatura_valor">%1$.1f °C</string>
+    <string name="bat_tecnologia">Technology</string>
+    <string name="bat_carga">Remaining charge</string>
+    <string name="bat_carga_valor">%1$d mAh</string>
+    <string name="bat_tensao">Voltage</string>
+    <string name="bat_tensao_valor">%1$.2f V</string>
+    <string name="bat_aviso">Android does not expose charge cycles without system permissions; the assessment combines the health reported by the system with the temperature peaks recorded.</string>
+    <string name="bat_tempo_restante">Estimated time left</string>
+    <string name="bat_tempo_para_carregar">Time until full</string>
+    <string name="bat_tempo_desc">System estimate from the charge counter and average current; changes with usage.</string>
+    <string name="bat_limite_titulo">Charge limit</string>
+    <string name="bat_limite_desc">Warn once when the charge reaches the chosen limit. Unplugging early helps preserve the battery.</string>
+    <string name="bat_limite_off">Off</string>
+    <string name="bat_class_otima">Great</string>
+    <string name="bat_class_atencao">Caution</string>
+    <string name="bat_class_critica">Critical</string>
+    <string name="bat_class_desconhecida">Unavailable</string>
+    <string name="bat_hist_titulo">Recorded temperature</string>
+    <string name="bat_hist_desc">Temperature peaks observed by the app since the first launch. Heat is the battery\'s worst enemy.</string>
+    <string name="bat_hist_sem_dados">No measurements yet. Open this screen from time to time to record the peaks.</string>
+    <string name="bat_hist_max_rotulo">Maximum</string>
+    <string name="bat_hist_max">%1$.1f °C</string>
+    <string name="bat_hist_min_rotulo">Minimum</string>
+    <string name="bat_hist_min">%1$.1f °C</string>
+    <string name="bat_hist_amostras_rotulo">Measurements</string>
+    <string name="bat_hist_amostras">%1$d</string>
+    <string name="bat_hist_quente">Peak above 45 °C: extreme heat degrades the battery quickly. Avoid sun, thick cases and gaming while charging.</string>
+    <string name="bat_hist_morno">Frequent peaks above 40 °C speed up battery wear.</string>
+    <string name="bat_dicas_titulo">Tips to last longer</string>
+    <string name="bat_dicas" tools:ignore="StringFormatInvalid">• Try to use between 20% and 80% charge.\n• Avoid heat: sun, car dashboard and thick cases.\n• Don\'t game heavily while charging.\n• Use the original or certified charger.\n• Swollen battery? Stop using it and seek service.</string>
+    <string name="bat_atualizar">Refresh</string>
+
+    <!-- Secure Wi-Fi checker -->
+    <string name="wifi_titulo">Secure Wi‑Fi checker</string>
+    <string name="wifi_cartao_desc">Checks whether the current and saved networks use strong encryption; warns about open and WEP networks.</string>
+    <string name="wifi_cartao_toque">Tap to check</string>
+    <string name="wifi_atual">Current network</string>
+    <string name="wifi_sem_rede_atual">No Wi‑Fi network connected.</string>
+    <string name="wifi_salvas">Saved networks</string>
+    <string name="wifi_sem_salvas">No saved networks (or the system hid the names).</string>
+    <string name="wifi_proximas">Nearby networks</string>
+    <string name="wifi_proximas_dica">Tap \"Scan\" to list the networks around you.</string>
+    <string name="wifi_escanear">Scan</string>
+    <string name="wifi_escaneando">Scanning…</string>
+    <string name="wifi_sem_resultado">No networks found (or the system rate-limited the scan).</string>
+    <string name="wifi_ssid_oculto">Name hidden by the system</string>
+    <string name="wifi_sinal">Signal: %1$d dBm</string>
+    <string name="wifi_seg_aberta">Open</string>
+    <string name="wifi_seg_wep">WEP (weak)</string>
+    <string name="wifi_seg_fraca">WPA/TKIP (weak)</string>
+    <string name="wifi_seg_boa">Protected</string>
+    <string name="wifi_seg_forte">Strong (WPA3)</string>
+    <string name="wifi_seg_desconhecida">Unknown</string>
+    <string name="wifi_dica_aberta">Network without a password: anyone nearby can use it and intercept traffic. Avoid banking and accounts on it.</string>
+    <string name="wifi_dica_wep">WEP is old, broken encryption. Switch your router to WPA2/WPA3.</string>
+    <string name="wifi_dica_fraca">WPA with TKIP is considered weak; prefer WPA2/AES or WPA3.</string>
+    <string name="wifi_dica_boa">Adequate encryption for home use.</string>
+    <string name="wifi_dica_forte">Excellent: WPA3, the strongest encryption available.</string>
+    <string name="wifi_dica_desconhecida">The system did not report the encryption type of this network.</string>
+    <string name="wifi_permissao_pendente">Grant the permission to scan networks and try again.</string>
+    <string name="wifi_localizacao_desligada">System Location is off; turn it on to scan nearby networks.</string>
+    <string name="wifi_sem_activity">Close and reopen the checker to grant the permission.</string>
+    <string name="wifi_aviso">Everything stays on the device: no network data is sent anywhere.</string>
+    <string name="wifi_fechar">Close</string>
+    <string name="barra_cd_captura">Screenshot</string>
+    <string name="barra_cd_gravar">Bildschirm aufnehmen</string>
+    <string name="barra_cd_parar_gravar">Aufnahme stoppen</string>
+    <string name="barra_cd_dnd">Nicht stören</string>
+    <string name="barra_cd_wifi">Wi-Fi</string>
+    <string name="barra_cd_brilho">Helligkeit</string>
+    <string name="barra_cd_timer">Timer</string>
+    <string name="barra_cd_ajustes">Einstellungen</string>
+    <string name="barra_cd_fechar">Leiste schließen</string>
+    <string name="termico_titulo">Thermischer Stresstest</string>
+    <string name="termico_desc">Runs ~30 s of CPU load in windows and measures performance drop and temperature. Helps show if the device heats up and throttles.</string>
+    <string name="termico_btn">Thermotest starten</string>
+    <string name="termico_btn_testando">Test läuft…</string>
+    <string name="termico_queda">Leistungsabfall</string>
+    <string name="termico_pico">Spitzenleistung (Iterationen)</string>
+    <string name="termico_fim">Endleistung (Iterationen)</string>
+    <string name="termico_temp_inicio">Temperatur zu Beginn</string>
+    <string name="termico_temp_max">Maximaltemperatur</string>
+    <string name="termico_temp_fim">Temperatur am Ende</string>
+    <string name="termico_aviso">Short, local test (no internet). Temperature comes from the system battery sensor and may vary by device.</string>
+    <string name="termico_nivel_estavel">stabil</string>
+    <string name="termico_nivel_leve">leichter Abfall</string>
+    <string name="termico_nivel_moderado">mäßiger Abfall</string>
+    <string name="termico_nivel_forte">starker Abfall</string>
+    <string name="dup_titulo">Doppelte/klonierte Apps</string>
+    <string name="dup_desc">Detects apps installed twice with the same name and known parallel-app containers. Limitation: apps in another profile (work) cannot be listed due to Android restrictions.</string>
+</resources>

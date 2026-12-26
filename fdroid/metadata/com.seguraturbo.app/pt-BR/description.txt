@@ -1,0 +1,13 @@
+SeguroTurbo reúne segurança, privacidade e desempenho num só app para Android, com foco em transparência: mostra o que o aparelho realmente faz, sem promessas milagrosas.
+
+• Auditoria de permissões — lista os apps que acessam câmera, microfone, localização, SMS, contatos e outros dados sensíveis, e explica como revogar. Exporta tudo em CSV.
+• Uso de permissões (AppOps) — mostra o que o sistema permite agora em relação a câmera, microfone e localização, incluindo usos bloqueados ou ignorados.
+• Proteção contra troca de SIM — avisa quando o chip do aparelho é trocado (sinal clássico de furto). A referência do chip fica só no aparelho.
+• Verificador de Wi‑Fi seguro — confere a criptografia da rede atual, das salvas e das próximas, e alerta redes abertas e WEP.
+• Integridade do sistema — detecta root, SELinux em modo Permissive e builds de teste, que indicam bootloader desbloqueado.
+• Detector de stalkerware — procura apps de vigilância conhecidos e combinações incomuns de permissões, com atalho para desinstalar. Tudo local.
+• Saúde da bateria — estado, saúde reportada pelo sistema, picos de temperatura registrados e dicas para a bateria durar mais.
+• Game Turbo — perfil de desempenho, Não Perturbe durante a partida, barra flutuante com bateria/RAM/temperatura, limpeza de RAM, bloqueio de tela ao abrir o jogo e silenciamento só da mídia.
+• Benchmark — testes reais de CPU, GPU, memória e UX, além de rede (latência e download) e tela/toque (toques por segundo e multitouch).
+
+Código aberto (GPL-3.0), sem rastreamento, sem anúncios e sem coleta de dados. Multilíngue: português, inglês, espanhol e francês. Temas claro e escuro.

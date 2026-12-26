@@ -1,0 +1,5 @@
+- Kill switch des autorisations : ouvrir et révoquer les autorisations depuis l'audit.
+- Détection d'apps dupliquées/clones (même nom ou conteneur parallèle) dans l'analyse.
+- Barre de jeu : latence (ping) en direct et trafic ↓/↑ ; boutons avec libellés accessibles.
+- Test de stress thermique dans le benchmark (baisse de performance et température).
+- Nouvelles langues : allemand et italien. Métadonnées F-Droid traduites.

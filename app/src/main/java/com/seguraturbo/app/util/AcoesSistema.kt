@@ -43,6 +43,17 @@ object AcoesSistema {
         return Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)
     }
 
+    /**
+     * Abre a tela do app para o usuário revisar/revogar permissões. Usa a tela
+     * pública de detalhes do app (Configurações > App > Permissões) — não há
+     * intent público que abra direto a tela de permissões de um app específico.
+     */
+    fun abrirPermissoesApp(ctx: Context, pacote: String): Boolean {
+        if (!temPacote(ctx, pacote)) return false
+        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pacote"))
+        return tentarAbrir(ctx, intent)
+    }
+
     private fun temPacote(ctx: Context, pacote: String): Boolean = try {
         ctx.packageManager.getApplicationInfo(pacote, 0)
         true

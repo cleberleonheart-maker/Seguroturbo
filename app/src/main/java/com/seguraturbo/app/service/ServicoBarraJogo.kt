@@ -43,6 +43,7 @@ class ServicoBarraJogo : Service() {
     private var txtRelogio: android.widget.TextView? = null
     private var txtBateria: android.widget.TextView? = null
     private var txtRam: android.widget.TextView? = null
+    private var txtRede: android.widget.TextView? = null
     private var txtTimer: android.widget.TextView? = null
     private var btnGravar: android.widget.TextView? = null
 
@@ -56,6 +57,9 @@ class ServicoBarraJogo : Service() {
     private var timerInicio = 0L
 
     private var pacoteJogo: String? = null
+    private var pingMs: Int? = null
+    private var ultimoPingEm = 0L
+    private var medindoPing = false
 
     private val receptorBateria = object : android.content.BroadcastReceiver() {
         override fun onReceive(c: android.content.Context?, i: android.content.Intent?) {
@@ -118,14 +122,17 @@ class ServicoBarraJogo : Service() {
     private fun uniforme(cor: Int, raio: Int, borda: Int, corBorda: Int): android.graphics.drawable.GradientDrawable =
         fundo(cor, raio, borda, corBorda)
 
-    private fun criarBotao(emoji: String, onClick: () -> Unit): android.widget.TextView =
+    private fun criarBotao(emoji: String, descricao: String, onClick: () -> Unit): android.widget.TextView =
         android.widget.TextView(this).apply {
             text = emoji
             textSize = 15f
             setTextColor(android.graphics.Color.WHITE)
             gravity = android.view.Gravity.CENTER
-            setPadding(dp(8), dp(5), dp(8), dp(5))
+            minWidth = dp(48)
+            minHeight = dp(48)
+            setPadding(dp(8), dp(6), dp(8), dp(6))
             background = fundo(0x33FFFFFF, dp(12))
+            contentDescription = descricao
             setOnClickListener { onClick() }
         }
 
@@ -151,21 +158,23 @@ class ServicoBarraJogo : Service() {
         txtRelogio = criarInfo()
         txtBateria = criarInfo()
         txtRam = criarInfo()
+        txtRede = criarInfo()
         txtTimer = criarInfo().apply { setTextColor(0xFF39FF14.toInt()); visibility = android.view.View.GONE }
         linha.addView(txtRelogio)
         linha.addView(txtBateria)
         linha.addView(txtRam)
+        linha.addView(txtRede)
         linha.addView(txtTimer)
 
-        linha.addView(criarBotao("\uD83D\uDCF8") { capturar() })
-        btnGravar = criarBotao("\u23FA") { alternarGravacao() }
+        linha.addView(criarBotao("\uD83D\uDCF8", getString(R.string.barra_cd_captura)) { capturar() })
+        btnGravar = criarBotao("\u23FA", getString(R.string.barra_cd_gravar)) { alternarGravacao() }
         linha.addView(btnGravar)
-        linha.addView(criarBotao("\uD83D\uDD15") { alternarDnd() })
-        linha.addView(criarBotao("\uD83D\uDCF6") { abrirWifi() })
-        linha.addView(criarBotao("\uD83D\uDD06") { alternarBrilho() })
-        linha.addView(criarBotao("\u23F1") { alternarTimer() })
-        linha.addView(criarBotao("\u2699") { abrirAjustes() })
-        linha.addView(criarBotao("\u2715") { pararTudo() })
+        linha.addView(criarBotao("\uD83D\uDD15", getString(R.string.barra_cd_dnd)) { alternarDnd() })
+        linha.addView(criarBotao("\uD83D\uDCF6", getString(R.string.barra_cd_wifi)) { abrirWifi() })
+        linha.addView(criarBotao("\uD83D\uDD06", getString(R.string.barra_cd_brilho)) { alternarBrilho() })
+        linha.addView(criarBotao("\u23F1", getString(R.string.barra_cd_timer)) { alternarTimer() })
+        linha.addView(criarBotao("\u2699", getString(R.string.barra_cd_ajustes)) { abrirAjustes() })
+        linha.addView(criarBotao("\u2715", getString(R.string.barra_cd_fechar)) { pararTudo() })
 
         val tipo = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O)
             android.view.WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
@@ -189,6 +198,7 @@ class ServicoBarraJogo : Service() {
         arrastavel(txtRelogio!!, linha)
         arrastavel(txtBateria!!, linha)
         arrastavel(txtRam!!, linha)
+        arrastavel(txtRede!!, linha)
         try {
             wm.addView(linha, p)
             barra = linha
@@ -242,6 +252,9 @@ class ServicoBarraJogo : Service() {
         txtRelogio?.text = formatoHora.format(Date())
         txtBateria?.text = "${if (carregando) "\u26A1" else "\uD83D\uDD0B"} $nivelBateria%"
         txtRam?.text = "\uD83E\uDDE0 ${ramLivre()}"
+        atualizarRede()
+        txtRede?.text = redeTexto()
+        talvezMedirPing()
         if (timerAtivo) {
             val seg = ((System.currentTimeMillis() - timerInicio) / 1000L).toInt()
             txtTimer?.text = String.format(Locale.getDefault(), "\u23F1 %02d:%02d", seg / 60, seg % 60)
@@ -268,8 +281,38 @@ class ServicoBarraJogo : Service() {
         }
     }
 
+    private fun redeTexto(): String {
+        val rx = BarraJogo.redeRxKbps()
+        val tx = BarraJogo.redeTxKbps()
+        val lat = com.seguraturbo.app.util.PingRede.formatar(pingMs)
+        val rxTxt = String.format(Locale.getDefault(), "%.0f", rx)
+        val txTxt = String.format(Locale.getDefault(), "%.0f", tx)
+        return "\uD83D\uDCE1 ${lat} \u2193${rxTxt}k \u2191${txTxt}k"
+    }
+
+    private fun talvezMedirPing() {
+        val agora = System.currentTimeMillis()
+        if (medindoPing || agora - ultimoPingEm < 5000L) return
+        medindoPing = true
+        ultimoPingEm = agora
+        Thread {
+            val r = com.seguraturbo.app.util.PingRede.medirMediana()
+            handler.post {
+                pingMs = r
+                medindoPing = false
+            }
+        }.start()
+    }
+
+    private fun atualizarRede() {
+        BarraJogo.atualizarRede()
+    }
+
     private fun atualizarBotaoGravacao() {
         btnGravar?.text = if (BarraJogo.gravando) "\u23F9" else "\u23FA"
+        btnGravar?.contentDescription = getString(
+            if (BarraJogo.gravando) R.string.barra_cd_parar_gravar else R.string.barra_cd_gravar
+        )
     }
 
     private fun capturar() {

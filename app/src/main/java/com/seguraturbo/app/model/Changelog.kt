@@ -17,6 +17,7 @@ object Changelog {
 
     /** Versões mais recentes primeiro. */
     val versoes: List<VersaoChangelog> = listOf(
+        VersaoChangelog("1.40", R.array.changelog_1_40_novidades, R.array.changelog_1_40_correcoes),
         VersaoChangelog("1.39", R.array.changelog_1_39_novidades, R.array.changelog_1_39_correcoes),
         VersaoChangelog("1.38", R.array.changelog_1_38_novidades, R.array.changelog_1_38_correcoes),
         VersaoChangelog("1.37", R.array.changelog_1_37_novidades, R.array.changelog_1_37_correcoes),

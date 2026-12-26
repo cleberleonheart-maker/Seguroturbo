@@ -62,6 +62,7 @@
     <string name="perm_risco_baixo">Low risk</string>
     <string name="perm_risco_internet">Has internet access</string>
     <string name="perm_risco_perfis">Risk profiles: %1$d high · %2$d medium · %3$d low</string>
+    <string name="perm_revogar">Manage permissions</string>
     <string name="perm_aviso">For privacy, Android only shows visible apps (Android 11+ rule). Review anything you don\'t recognize in the system Settings.</string>
     <string name="perm_camera">Camera</string>
     <string name="perm_microfone">Microphone</string>
@@ -462,6 +463,14 @@
         <item>Icon shortcuts (long press): Scan, Free RAM and Test network.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_40_novidades">
+        <item>Permission kill switch: button to open and revoke each app\'s permissions right from the audit.</item>
+        <item>Duplicate/clone app detection (same name or known parallel container) in the security scan.</item>
+        <item>Game bar: live latency (ping) and network traffic (↓/↑) restored/shown; buttons with accessible labels.</item>
+        <item>Thermal stress test in benchmark: measures performance drop and temperature under sustained load.</item>
+        <item>New languages: German and Italian. F-Droid metadata translated (pt/es/fr/de/it).</item>
+    </string-array>
+    <string-array name="changelog_1_40_correcoes" />
     <string-array name="changelog_1_39_novidades">
         <item>Quick Settings tiles: scan and clear RAM from the notification shade, without opening the app first.</item>
         <item>Charge limit alert: choose 80% or 90% in the battery health tab and get a one-time-per-cycle notice when the charge reaches the limit.</item>
@@ -648,4 +657,30 @@
     <string name="wifi_sem_activity">Close and reopen the checker to grant the permission.</string>
     <string name="wifi_aviso">Everything stays on the device: no network data is sent anywhere.</string>
     <string name="wifi_fechar">Close</string>
+    <string name="barra_cd_captura">Screenshot</string>
+    <string name="barra_cd_gravar">Record screen</string>
+    <string name="barra_cd_parar_gravar">Stop recording</string>
+    <string name="barra_cd_dnd">Do not disturb</string>
+    <string name="barra_cd_wifi">Wi-Fi</string>
+    <string name="barra_cd_brilho">Brightness</string>
+    <string name="barra_cd_timer">Timer</string>
+    <string name="barra_cd_ajustes">Settings</string>
+    <string name="barra_cd_fechar">Close bar</string>
+    <string name="termico_titulo">Thermal stress test</string>
+    <string name="termico_desc">Runs ~30 s of CPU load in windows and measures performance drop and temperature. Helps show if the device heats up and throttles.</string>
+    <string name="termico_btn">Start thermal test</string>
+    <string name="termico_btn_testando">Testing…</string>
+    <string name="termico_queda">Performance drop</string>
+    <string name="termico_pico">Peak performance (iterations)</string>
+    <string name="termico_fim">End performance (iterations)</string>
+    <string name="termico_temp_inicio">Temperature at start</string>
+    <string name="termico_temp_max">Max temperature</string>
+    <string name="termico_temp_fim">Temperature at end</string>
+    <string name="termico_aviso">Short, local test (no internet). Temperature comes from the system battery sensor and may vary by device.</string>
+    <string name="termico_nivel_estavel">stable</string>
+    <string name="termico_nivel_leve">slight drop</string>
+    <string name="termico_nivel_moderado">moderate drop</string>
+    <string name="termico_nivel_forte">heavy drop</string>
+    <string name="dup_titulo">Duplicate/clone apps</string>
+    <string name="dup_desc">Detects apps installed twice with the same name and known parallel-app containers. Limitation: apps in another profile (work) cannot be listed due to Android restrictions.</string>
 </resources>

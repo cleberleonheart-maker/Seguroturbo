@@ -61,6 +61,20 @@ Aplicativo Android que une quatro módulos em um só app, com tema futurista neo
 - **SDK alvo:** 34 (Android 14)
 - **Otimização:** R8 / minify + shrinkResources no release
 
+## Novidades da versão 1.40
+
+- **Kill switch de permissões**: botão "Revogar permissões" em cada app da
+  auditoria, abrindo direto a tela do sistema para negar acessos.
+- **Apps duplicados/clones**: o scan avisa quando há apps com o mesmo nome
+  instalados duas vezes ou containers de app paralelo conhecidos (limitação:
+  apps de outro perfil de trabalho não podem ser listados pelo Android).
+- **Barra do jogo**: latência (ping) ao vivo e tráfego de rede (↓/↑) exibidos
+  na barra flutuante; botões com rótulos acessíveis (TalkBack).
+- **Teste de estresse térmico**: no benchmark, mede queda de desempenho e
+  temperatura sob carga sustentada de CPU (~30 s).
+- **Novos idiomas**: alemão e italiano. Metadados do F-Droid traduzidos
+  (pt/es/fr/de/it).
+
 ## Novidades da versão 1.39
 
 - **Quick Settings tile**: tiles "Escanear" e "Limpar RAM" na barra de

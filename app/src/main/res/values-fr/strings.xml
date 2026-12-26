@@ -62,6 +62,7 @@
     <string name="perm_risco_baixo">Risque faible</string>
     <string name="perm_risco_internet">A un accès internet</string>
     <string name="perm_risco_perfis">Profils de risque : %1$d élevé(s) · %2$d moyen(s) · %3$d faible(s)</string>
+    <string name="perm_revogar">Révoquer les autorisations</string>
     <string name="perm_aviso">Pour la confidentialité, Android n\'affiche que les apps visibles (règle Android 11+). Vérifiez ce que vous ne reconnaissez pas dans les réglages du système.</string>
     <string name="perm_camera">Appareil photo</string>
     <string name="perm_microfone">Microphone</string>
@@ -462,6 +463,14 @@
         <item>Raccourcis de l\'icône (appui long) : Analyser, Libérer la RAM et Tester le réseau.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_40_novidades">
+        <item>Kill switch des autorisations : bouton pour ouvrir et révoquer les autorisations de chaque app depuis l\'audit.</item>
+        <item>Détection d\'apps dupliquées/clones (même nom ou conteneur parallèle connu) dans l\'analyse de sécurité.</item>
+        <item>Barre de jeu : latence (ping) en direct et trafic réseau (↓/↑) restaurés/affichés ; boutons avec libellés accessibles.</item>
+        <item>Test de stress thermique dans le benchmark : mesure la baisse de performance et la température sous charge soutenue.</item>
+        <item>Nouvelles langues : allemand et italien. Métadonnées F-Droid traduites (pt/es/fr/de/it).</item>
+    </string-array>
+    <string-array name="changelog_1_40_correcoes" />
     <string-array name="changelog_1_39_novidades">
         <item>Tiles des réglages rapides : analyse et nettoyage RAM depuis le barre de notifications, sans ouvrir l\'app d\'abord.</item>
         <item>Alerte de limite de charge : choisissez 80 % ou 90 % dans l\'onglet Santé de la batterie et recevez un avis (une fois par cycle) quand la charge atteint la limite.</item>
@@ -648,4 +657,30 @@
     <string name="wifi_sem_activity">Fermez et rouvrez le vérificateur pour accorder l\'autorisation.</string>
     <string name="wifi_aviso">Tout reste sur l\'appareil : aucune donnée réseau n\'est envoyée à l\'extérieur.</string>
     <string name="wifi_fechar">Fermer</string>
+    <string name="barra_cd_captura">Capture d\'écran</string>
+    <string name="barra_cd_gravar">Enregistrer l\'écran</string>
+    <string name="barra_cd_parar_gravar">Arrêter l\'enregistrement</string>
+    <string name="barra_cd_dnd">Ne pas déranger</string>
+    <string name="barra_cd_wifi">Wi-Fi</string>
+    <string name="barra_cd_brilho">Luminosité</string>
+    <string name="barra_cd_timer">Chronomètre</string>
+    <string name="barra_cd_ajustes">Réglages</string>
+    <string name="barra_cd_fechar">Fermer la barre</string>
+    <string name="termico_titulo">Test de stress thermique</string>
+    <string name="termico_desc">Lance ~30 s de charge CPU par fenêtres et mesure la baisse de performance et la température. Montre si l’appareil chauffe et ralentit (throttling).</string>
+    <string name="termico_btn">Lancer le test thermique</string>
+    <string name="termico_btn_testando">Test en cours…</string>
+    <string name="termico_queda">Baisse de performance</string>
+    <string name="termico_pico">Performance max (itérations)</string>
+    <string name="termico_fim">Performance finale (itérations)</string>
+    <string name="termico_temp_inicio">Température au début</string>
+    <string name="termico_temp_max">Température max</string>
+    <string name="termico_temp_fim">Température à la fin</string>
+    <string name="termico_aviso">Test court et local (sans internet). La température vient du capteur batterie du système et peut varier selon l’appareil.</string>
+    <string name="termico_nivel_estavel">stable</string>
+    <string name="termico_nivel_leve">baisse légère</string>
+    <string name="termico_nivel_moderado">baisse modérée</string>
+    <string name="termico_nivel_forte">baisse forte</string>
+    <string name="dup_titulo">Apps dupliquées/clones</string>
+    <string name="dup_desc">Détecte les apps installées deux fois avec le même nom et les conteneurs d\'apps parallèles connus. Limitation : les apps d\'un autre profil (travail) ne peuvent pas être listées en raison d\'Android.</string>
 </resources>

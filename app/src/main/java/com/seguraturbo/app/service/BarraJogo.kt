@@ -203,7 +203,6 @@ object BarraJogo {
     /** Segundos decorridos da gravação atual. */
     fun duracaoGravacao(): Int =
         if (gravando) ((System.currentTimeMillis() - inicioGravacao) / 1000L).toInt() else 0
-}
 
     // Monitor FPS e Rede em tempo real
     var mostrarFpsRede by mutableStateOf(false)
@@ -267,3 +266,4 @@ object BarraJogo {
 
     fun redeRxKbps(): Float = rxKbps
     fun redeTxKbps(): Float = txKbps
+}

@@ -22,9 +22,11 @@ def ler_changelogs(metadata_dir):
     en_dir = os.path.join(metadata_dir, "en-US", "changelogs")
     es_dir = os.path.join(metadata_dir, "es-ES", "changelogs")
     fr_dir = os.path.join(metadata_dir, "fr-FR", "changelogs")
+    de_dir = os.path.join(metadata_dir, "de-DE", "changelogs")
+    it_dir = os.path.join(metadata_dir, "it-IT", "changelogs")
 
     versoes = set()
-    for d in [pt_dir, en_dir, es_dir, fr_dir]:
+    for d in [pt_dir, en_dir, es_dir, fr_dir, de_dir, it_dir]:
         if not os.path.isdir(d):
             continue
         for f in os.listdir(d):
@@ -47,7 +49,9 @@ def ler_changelogs(metadata_dir):
         linhas_en = _ler(os.path.join(en_dir, f"{v}.txt"))
         linhas_es = _ler(os.path.join(es_dir, f"{v}.txt"))
         linhas_fr = _ler(os.path.join(fr_dir, f"{v}.txt"))
-        if not linhas_pt and not linhas_en:
+        linhas_de = _ler(os.path.join(de_dir, f"{v}.txt"))
+        linhas_it = _ler(os.path.join(it_dir, f"{v}.txt"))
+        if not any([linhas_pt, linhas_en, linhas_es, linhas_fr, linhas_de, linhas_it]):
             continue
         itens.append({
             "vcode": v,
@@ -55,6 +59,8 @@ def ler_changelogs(metadata_dir):
             "en": linhas_en,
             "es": linhas_es,
             "fr": linhas_fr,
+            "de": linhas_de,
+            "it": linhas_it,
         })
     return itens
 
@@ -64,7 +70,7 @@ def render(itens, prefix):
     for it in itens:
         vcode = it["vcode"]
         # usa pt-BR como principal
-        linhas = it["pt"] or it["en"] or it["es"] or it["fr"]
+        linhas = it["pt"] or it["en"] or it["es"] or it["fr"] or it.get("de") or it.get("it")
         if not linhas:
             continue
         lis = "\n".join(f"        <li>{html.escape(l.lstrip('- ').strip())}</li>" for l in linhas)

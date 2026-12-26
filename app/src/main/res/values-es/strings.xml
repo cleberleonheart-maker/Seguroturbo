@@ -62,6 +62,7 @@
     <string name="perm_risco_baixo">Riesgo bajo</string>
     <string name="perm_risco_internet">Tiene acceso a internet</string>
     <string name="perm_risco_perfis">Perfiles de riesgo: %1$d alto(s) · %2$d medio(s) · %3$d bajo(s)</string>
+    <string name="perm_revogar">Revocar permisos</string>
     <string name="perm_aviso">Por privacidad, Android solo muestra las apps visibles (regla de Android 11+). Revisa lo que no reconozcas en los Ajustes del sistema.</string>
     <string name="perm_camera">Cámara</string>
     <string name="perm_microfone">Micrófono</string>
@@ -462,6 +463,14 @@
         <item>Accesos directos del icono (pulsación larga): Escanear, Liberar RAM y Probar red.</item>
     </string-array>
     <string-array name="changelog_1_34_correcoes" />
+    <string-array name="changelog_1_40_novidades">
+        <item>Kill switch de permisos: botón para abrir y revocar los permisos de cada app desde la auditoría.</item>
+        <item>Detección de apps duplicadas/clones (mismo nombre o contenedor paralelo conocido) en el escaneo de seguridad.</item>
+        <item>Barra del juego: latencia (ping) en vivo y tráfico de red (↓/↑) restaurados/mostrados; botones con etiquetas accesibles.</item>
+        <item>Prueba de estrés térmico en el benchmark: mide la caída de rendimiento y la temperatura bajo carga sostenida.</item>
+        <item>Nuevos idiomas: alemán e italiano. Metadatos de F-Droid traducidos (pt/es/fr/de/it).</item>
+    </string-array>
+    <string-array name="changelog_1_40_correcoes" />
     <string-array name="changelog_1_39_novidades">
         <item>Tiles de ajustes rápidos: escanear y limpiar RAM desde la barra de notificaciones, sin abrir la app primero.</item>
         <item>Alerta de límite de carga: elige 80% o 90% en la pestaña Salud de la batería y recibe un aviso (uno por ciclo) cuando la carga alcance el límite.</item>
@@ -648,4 +657,30 @@
     <string name="wifi_sem_activity">Cierra y vuelve a abrir el verificador para conceder el permiso.</string>
     <string name="wifi_aviso">Todo queda en el aparato: ningún dato de red se envía a fuera.</string>
     <string name="wifi_fechar">Cerrar</string>
+    <string name="barra_cd_captura">Capturar pantalla</string>
+    <string name="barra_cd_gravar">Grabar pantalla</string>
+    <string name="barra_cd_parar_gravar">Detener grabación</string>
+    <string name="barra_cd_dnd">No molestar</string>
+    <string name="barra_cd_wifi">Wi-Fi</string>
+    <string name="barra_cd_brilho">Brillo</string>
+    <string name="barra_cd_timer">Cronómetro</string>
+    <string name="barra_cd_ajustes">Ajustes</string>
+    <string name="barra_cd_fechar">Cerrar barra</string>
+    <string name="termico_titulo">Prueba de estrés térmico</string>
+    <string name="termico_desc">Ejecuta ~30 s de carga de CPU en ventanas y mide la caída de rendimiento y la temperatura. Ayuda a ver si el equipo se calienta y pierde rendimiento (throttling).</string>
+    <string name="termico_btn">Iniciar prueba térmica</string>
+    <string name="termico_btn_testando">Probando…</string>
+    <string name="termico_queda">Caída de rendimiento</string>
+    <string name="termico_pico">Rendimiento pico (iteraciones)</string>
+    <string name="termico_fim">Rendimiento al final (iteraciones)</string>
+    <string name="termico_temp_inicio">Temperatura al inicio</string>
+    <string name="termico_temp_max">Temperatura máxima</string>
+    <string name="termico_temp_fim">Temperatura al final</string>
+    <string name="termico_aviso">Prueba corta y local (sin internet). La temperatura viene del sensor de batería del sistema y puede variar según el dispositivo.</string>
+    <string name="termico_nivel_estavel">estable</string>
+    <string name="termico_nivel_leve">caída leve</string>
+    <string name="termico_nivel_moderado">caída moderada</string>
+    <string name="termico_nivel_forte">caída fuerte</string>
+    <string name="dup_titulo">Apps duplicadas/clones</string>
+    <string name="dup_desc">Detecta apps con el mismo nombre instaladas dos veces y contenedores de apps paralelas conocidos. Limitación: las apps de otro perfil (trabajo) no pueden listarse por limitación de Android.</string>
 </resources>
