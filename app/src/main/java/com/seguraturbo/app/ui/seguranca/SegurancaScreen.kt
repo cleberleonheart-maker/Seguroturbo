@@ -4,6 +4,9 @@ import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.widget.Toast
+import android.content.Intent
+import androidx.core.content.FileProvider
+import com.seguraturbo.app.model.HistoricoEntrada
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateIntAsState
@@ -73,6 +76,7 @@ import com.seguraturbo.app.util.AtalhoPendente
 import com.seguraturbo.app.util.AuditoriaPermissoes
 import com.seguraturbo.app.util.Formato
 import com.seguraturbo.app.util.RiscoApp
+import com.seguraturbo.app.util.RelatorioHtml
 import com.seguraturbo.app.util.RelatorioImagem
 import com.seguraturbo.app.util.RelatorioPdf
 import kotlinx.coroutines.launch
@@ -218,7 +222,7 @@ fun SegurancaScreen(vm: SegurancaViewModel = viewModel()) {
         if (vm.jaEscaneou && !vm.escaneando) {
             vm.score?.let { score ->
                 item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         BotaoNeon(
                             texto = stringResource(R.string.share_image),
                             onClick = { scope.launch { compartilharScan(contexto, vm, score, pdf = false) } },
@@ -229,6 +233,12 @@ fun SegurancaScreen(vm: SegurancaViewModel = viewModel()) {
                             texto = stringResource(R.string.share_pdf),
                             onClick = { scope.launch { compartilharScan(contexto, vm, score, pdf = true) } },
                             cor = Cores.Ciano,
+                            modifier = Modifier.weight(1f).height(48.dp)
+                        )
+                        BotaoNeon(
+                            texto = stringResource(R.string.share_html),
+                            onClick = { scope.launch { compartilharHtml(contexto, vm) } },
+                            cor = Cores.Amarelo,
                             modifier = Modifier.weight(1f).height(48.dp)
                         )
                     }
@@ -295,6 +305,63 @@ private suspend fun compartilharScan(ctx: Context, vm: SegurancaViewModel, score
         RelatorioPdf.compartilhar(ctx, uri, rotulo)
     } else {
         RelatorioImagem.compartilhar(ctx, uri, rotulo)
+    }
+    if (!ok) Toast.makeText(ctx, R.string.relatorio_erro, Toast.LENGTH_SHORT).show()
+}
+
+/** Gera o relatório em HTML do resultado do scan e abre o compartilhamento. */
+private suspend fun compartilharHtml(ctx: Context, vm: SegurancaViewModel) {
+    val entradas = buildList {
+        add(HistoricoEntrada(
+            tipo = HistoricoEntrada.Tipo.SCAN,
+            data = System.currentTimeMillis(),
+            titulo = ctx.getString(R.string.rep_alertas),
+            detalhe = vm.ameacas.size.toString()
+        ))
+        vm.ameacas.take(8).forEach {
+            add(HistoricoEntrada(
+                tipo = HistoricoEntrada.Tipo.SCAN,
+                data = System.currentTimeMillis(),
+                titulo = it.nome,
+                detalhe = it.risco
+            ))
+        }
+        if (vm.ameacas.isEmpty()) {
+            add(HistoricoEntrada(
+                tipo = HistoricoEntrada.Tipo.SCAN,
+                data = System.currentTimeMillis(),
+                titulo = ctx.getString(R.string.rep_situacao),
+                detalhe = ctx.getString(R.string.rep_tudo_certo)
+            ))
+        }
+    }
+    val titulo = ctx.getString(R.string.rep_sec_title)
+    val subtitulo = ctx.getString(R.string.rep_sec_subtitle)
+    val rotulo = ctx.getString(R.string.sec_share)
+    val arquivo = RelatorioHtml.gerar(ctx, titulo, subtitulo, entradas)
+    if (arquivo == null) {
+        Toast.makeText(ctx, R.string.relatorio_erro, Toast.LENGTH_SHORT).show()
+        return
+    }
+    val uri = try {
+        FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", arquivo)
+    } catch (e: Exception) {
+        Toast.makeText(ctx, R.string.relatorio_erro, Toast.LENGTH_SHORT).show()
+        return
+    }
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/html"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        putExtra(Intent.EXTRA_TEXT, rotulo)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    val ok = try {
+        ctx.startActivity(
+            Intent.createChooser(intent, rotulo).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+        true
+    } catch (e: Exception) {
+        false
     }
     if (!ok) Toast.makeText(ctx, R.string.relatorio_erro, Toast.LENGTH_SHORT).show()
 }

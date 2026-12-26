@@ -275,6 +275,7 @@
     <!-- Partager -->
     <string name="share_image">Image</string>
     <string name="share_pdf">PDF</string>
+    <string name="share_html">HTML</string>
 
     <!-- Détails de l\'alerte -->
     <string name="sec_detail_what">Ce que cela signifie</string>
