@@ -35,12 +35,17 @@ Description: |-
   download) e tela/toque (toques por segundo e multitouch).
 
   Código aberto (GPL-3.0), sem rastreamento, sem anúncios e sem coleta de dados.
-  Multilíngue: português, inglês, espanhol e francês. Temas claro e escuro.
+  Multilíngue: português, inglês, espanhol, francês, alemão e italiano. Temas claro e escuro.
 
 RepoType: git
 Repo: https://github.com/cleberleonheart-maker/Seguroturbo.git
 
 Builds:
+  - versionName: '1.40'
+    versionCode: 44
+    commit: 20103d4eda40bece384db060f4a27b2a5c8451b6
+    gradle:
+      - yes
   - versionName: '1.39'
     versionCode: 43
     commit: e46349713f87d0b42c6f6ef5b01a8b2df7c2cd53
@@ -84,7 +89,7 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.39
-CurrentVersionCode: 43
+CurrentVersion: 1.40
+CurrentVersionCode: 44
 
 AllowedAPKSigningKeys: 3d548ee14413160b178d801ea467e7c0d4bcb4d9d91b0bfa1a02c279ec0b1d9f
